@@ -146,12 +146,18 @@ func _process(_delta: float) -> void:
 		var new_hallway : HallwayLevel = new_scene.instantiate()
 		add_child(new_hallway)
 		if new_hallway.starting_location and not start_position_override:
-			GameGlobals.player.global_transform = new_hallway.starting_location.global_transform
+			if new_hallway.override_rotation or GameGlobals.load_saved_game:
+				GameGlobals.player.global_transform = new_hallway.starting_location.global_transform
+				GameGlobals.player.yaw_pivot.rotation = Vector3.ZERO # realign yaw with player direction
+				GameGlobals.player.pitch_pivot.rotation = Vector3.ZERO
+			else:
+				GameGlobals.player.global_position = new_hallway.starting_location.global_position
 		elif not start_position_override:
 			GameGlobals.player.global_transform = Transform3D()
 		else:
 			start_position_override = Vector3()
 			start_rotation_override = Vector3()
+
 		last_safe_position = GameGlobals.player.global_position
 		if GameGlobals.load_saved_game:
 			GameGlobals.load_saved_game = false

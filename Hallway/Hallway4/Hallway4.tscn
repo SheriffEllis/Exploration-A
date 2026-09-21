@@ -9,6 +9,7 @@
 [ext_resource type="Shape3D" uid="uid://df1m6vkueh0e2" path="res://Hallway/Hallway4/Shell_Collision.shape" id="5_vh2ce"]
 [ext_resource type="LightmapGIData" uid="uid://ceqgwimoydr1d" path="res://Hallway/Hallway4/Hallway4.lmbake" id="8_qxkb3"]
 [ext_resource type="Environment" uid="uid://budkrisf55e8y" path="res://Effects/ShellEnvironment.tres" id="9_vh2ce"]
+[ext_resource type="AudioStream" uid="uid://eehl3o7ybi0r" path="res://Audio/night-crickets.ogg" id="10_25qyq"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_rss8d"]
 height = 21.0
@@ -23,6 +24,7 @@ edge_fade = 2.0705287
 [node name="Hallway4" type="Node3D" unique_id=944628318 node_paths=PackedStringArray("starting_location")]
 script = ExtResource("1_50v2d")
 starting_location = NodePath("StartingPosition")
+override_rotation = true
 level_index = 4
 metadata/_custom_type_script = "uid://cid1fd0tllob3"
 
@@ -109,10 +111,16 @@ layers = 7
 supersampling = true
 light_data = ExtResource("8_qxkb3")
 
+[node name="Crickets" type="AudioStreamPlayer" parent="." unique_id=392201305]
+stream = ExtResource("10_25qyq")
+volume_db = -10.0
+autoplay = true
+bus = &"Ambience"
+
 [connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_entered"]
 [connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="ChangeFootsteps" method="_on_wall_walking_zone_body_entered" unbinds=1]
 [connection signal="body_exited" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_exited"]
 [connection signal="body_exited" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited" unbinds=1]
-[connection signal="ready" from="ChangeFootsteps" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited" flags=3]
+[connection signal="ready" from="ChangeFootsteps" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited"]
 
 [editable path="SnailLevel"]

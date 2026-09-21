@@ -1,0 +1,7 @@
+- Fix teleportation's relationship to yaw (used to be fine at preserving relative yaw but started flipping 180 after yaw is reset at beggining of level 2.)
+- Reduce Wind sfx in level 4.
+- Put up black screen to hide loading save
+- Add lights to level 4.
+- Add stairs to level 3.
+- Change flashlight and camera controls to be more intuitive.
+- Add icons for controls

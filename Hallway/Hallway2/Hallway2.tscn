@@ -174,7 +174,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.88119507)
 shape = SubResource("BoxShape3D_tjft0")
 
 [node name="SpawnPos" type="Marker3D" parent="MainCSGCombiner3D/EntryHallway" unique_id=1455727947]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.4424587e-07, -1.252, 10.719624)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4424587e-07, -1.252, 14.015442)
 
 [node name="KillPlane" type="Area3D" parent="MainCSGCombiner3D" unique_id=2005085001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.545424, -1.53617, 0)
@@ -196,10 +196,13 @@ dialogue_text_queue = Array[String](["FUCK"])
 metadata/_custom_type_script = "uid://b4y7xjthpmsm5"
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/KillPlane" unique_id=1932501336 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
 monitoring = false
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../EntryHallway/SpawnPos")
+relative_rotation = false
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="EntryHallwayRidge" type="CSGBox3D" parent="MainCSGCombiner3D" unique_id=2050499890]
@@ -631,9 +634,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway1" unique_id=2027816097 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleEntryHallway1/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway1/Teleporter" unique_id=1112055378]
@@ -687,9 +692,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway2" unique_id=1762610705 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleEntryHallway2/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway2/Teleporter" unique_id=1026824461]
@@ -743,9 +750,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway3" unique_id=1344776780 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleEntryHallway3/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleExitHallway3/Teleporter" unique_id=935159256]
@@ -801,9 +810,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway1" unique_id=2027667597 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleExitHallway1/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway1/Teleporter" unique_id=1939191959]
@@ -861,9 +872,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway2" unique_id=927436569 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleExitHallway2/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway2/Teleporter" unique_id=1101765293]
@@ -921,9 +934,11 @@ layers = 4
 size = Vector3(1.32, 2.265, 46.79492)
 
 [node name="Teleporter" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway3" unique_id=1871640460 node_paths=PackedStringArray("teleport_location")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 monitorable = false
 script = ExtResource("4_yrtb3")
 teleport_location = NodePath("../../PuzzleExitHallway3/Destination")
+override_yaw = true
 metadata/_custom_type_script = "uid://ce324142fvilf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/PuzzleEntryHallway3/Teleporter" unique_id=1474979373]

@@ -11,5 +11,6 @@ func _on_area_entered() -> void:
 
 
 func _on_area_exited() -> void:
-	GameGlobals.change_environment()
+	if GameGlobals.ENVIRONMENT.environment == UNDERWATER_ENVIRONMENT:
+		GameGlobals.change_environment()
 	sound_underwater.stop()

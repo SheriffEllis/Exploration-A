@@ -141,7 +141,7 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cuiqv"]
 render_priority = 0
 shader = SubResource("Shader_r023s")
-shader_parameter/z_clip_scale = 0.0
+shader_parameter/z_clip_scale = 0.499999988824
 shader_parameter/detail_strength = 2.0
 shader_parameter/scroll_speed = 1.2
 shader_parameter/fire_height = 0.8
@@ -152,7 +152,7 @@ shader_parameter/intensity = 1.0
 shader_parameter/noise_octaves = 2
 shader_parameter/noise_lacunarity = 2.95
 shader_parameter/noise_gain = 0.5
-shader_parameter/noise_amplitude = 1.2650000000000001
+shader_parameter/noise_amplitude = 1.265
 shader_parameter/noise_frequency = 1.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_r023s"]
@@ -173,8 +173,8 @@ fake_light = NodePath("FakeLight")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014742799, 0.1531656, -0.0018305331)
 layers = 7
 light_color = Color(1, 0.79607844, 0.49019608, 1)
-light_size = 0.1
-light_specular = 0.0
+light_size = 0.01
+light_specular = 0.1
 light_cull_mask = 4294967287
 omni_range = 40.0
 omni_attenuation = 2.0

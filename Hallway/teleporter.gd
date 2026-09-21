@@ -1,6 +1,9 @@
 class_name Teleporter extends Area3D
 
 @export var teleport_location : Marker3D
+@export var relative_rotation := true
+@export var override_yaw := false
+@export var override_pitch := false
 signal teleported
 
 
@@ -25,5 +28,14 @@ func wait_for_flicker() -> void:
 func wait_for_teleport() -> void:
 	await Events.flashlight_turned_off
 	GameGlobals.player.global_position = teleport_location.global_position
-	GameGlobals.player.global_basis = teleport_location.global_basis
+	if override_yaw:
+		if relative_rotation:
+			GameGlobals.player.global_basis = teleport_location.global_basis * (GameGlobals.player.yaw_pivot.global_basis * global_basis.inverse())
+		else:
+			GameGlobals.player.global_basis = teleport_location.global_basis
+		#if relative_rotation:
+		#	GameGlobals.player.global_basis *= (GameGlobals.player.yaw_pivot.global_basis * global_basis.inverse()) # not equivalent for some reason
+		GameGlobals.player.yaw_pivot.rotation = Vector3.ZERO
+	if override_pitch:
+		GameGlobals.player.pitch_pivot.rotation = Vector3.ZERO
 	teleported.emit()
