@@ -8,15 +8,19 @@ var is_player_inside : bool:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if body is not PlayerCharacter: return
+	if body is not PlayerCharacter: 
+		push_warning("Non player body detected in wall walking zone!")
+		return
 	is_player_inside = true
 
 func _on_body_exited(body: Node3D) -> void:
-	if body is not PlayerCharacter: return
+	if body is not PlayerCharacter or not is_player_inside: return
 	GameGlobals.player.up_direction = Vector3.UP
 	set_camera_basis(get_projected_basis(Vector3.UP))
 	is_player_inside = false
 
+func _exit_tree() -> void:
+	_on_body_exited(GameGlobals.player)
 
 func _ready() -> void:
 	is_player_inside = false

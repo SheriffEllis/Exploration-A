@@ -3,23 +3,29 @@
 [ext_resource type="Script" uid="uid://cid1fd0tllob3" path="res://Hallway/hallway_level.gd" id="1_50v2d"]
 [ext_resource type="PackedScene" uid="uid://2lommuafayk7" path="res://Hallway/Hallway4/Hallway4Inherited.tscn" id="2_u3o2j"]
 [ext_resource type="Script" uid="uid://colypwbbcg42g" path="res://Hallway/Hallway4/walking_zone_radial.gd" id="3_gw1sw"]
+[ext_resource type="AudioStream" uid="uid://bp8s4sejbulcl" path="res://Audio/Lullaby.ogg" id="3_uwfqq"]
 [ext_resource type="Script" uid="uid://48nqmwiernj2" path="res://Hallway/Hallway4/change_footsteps.gd" id="4_qxkb3"]
 [ext_resource type="Script" uid="uid://b7yyh77q2r73k" path="res://Hallway/Hallway4/init_environment.gd" id="4_vo0me"]
 [ext_resource type="Script" uid="uid://5b6ey4pf6c1p" path="res://Hallway/Hallway4/enable_candle.gd" id="5_25qyq"]
+[ext_resource type="Script" uid="uid://blngdvklqxsov" path="res://Hallway/load_new_level.gd" id="5_uwfqq"]
 [ext_resource type="Shape3D" uid="uid://df1m6vkueh0e2" path="res://Hallway/Hallway4/Shell_Collision.shape" id="5_vh2ce"]
+[ext_resource type="AudioStream" uid="uid://cytk0udx0328b" path="res://Audio/OminousDrone.ogg" id="7_qkgko"]
 [ext_resource type="LightmapGIData" uid="uid://ceqgwimoydr1d" path="res://Hallway/Hallway4/Hallway4.lmbake" id="8_qxkb3"]
+[ext_resource type="Script" uid="uid://d3hd2ywskrmg" path="res://Hallway/Hallway4/shell_ambience_handler.gd" id="8_uxkjp"]
 [ext_resource type="Environment" uid="uid://budkrisf55e8y" path="res://Effects/ShellEnvironment.tres" id="9_vh2ce"]
 [ext_resource type="AudioStream" uid="uid://eehl3o7ybi0r" path="res://Audio/night-crickets.ogg" id="10_25qyq"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_rss8d"]
-height = 21.0
-radius = 47.495117
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_25qyq"]
+radius = 9.0
 
-[sub_resource type="FogMaterial" id="FogMaterial_vo0me"]
-density = 2.9348
-albedo = Color(0.99215686, 0.2, 0, 1)
-emission = Color(0.99215686, 0.2, 0, 1)
-edge_fade = 2.0705287
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vh2ce"]
+radius = 9.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_36lar"]
+radius = 3.5126953
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uwfqq"]
+radius = 3.1699219
 
 [node name="Hallway4" type="Node3D" unique_id=944628318 node_paths=PackedStringArray("starting_location")]
 script = ExtResource("1_50v2d")
@@ -36,6 +42,15 @@ layers = 2
 [node name="Tree" parent="SnailLevel/Ground" index="0" unique_id=1856287654]
 layers = 0
 gi_mode = 0
+
+[node name="LullabyAudio" type="AudioStreamPlayer3D" parent="SnailLevel/house4_001" parent_id_path=PackedInt32Array(484369558, 693534862) index="1" unique_id=53567218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4554892, 0)
+stream = ExtResource("3_uwfqq")
+volume_db = -20.0
+autoplay = true
+bus = &"Ambience"
+attenuation_filter_cutoff_hz = 900.0
+parameters/looping = true
 
 [node name="Shell_exterior" parent="SnailLevel" index="14" unique_id=659956992]
 layers = 2
@@ -57,10 +72,25 @@ monitorable = false
 script = ExtResource("3_gw1sw")
 metadata/_custom_type_script = "uid://colypwbbcg42g"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" unique_id=578039856]
-transform = Transform3D(-1.3747234e-07, 3.145, 0, -3.1450002, -1.3747231e-07, 0, 0, 0, 3.1450005, 0, 0, 0)
-shape = SubResource("CylinderShape3D_rss8d")
-debug_color = Color(0.8246157, 0.001640296, 0.95803005, 0.41960785)
+[node name="WallWalkEntry" type="Area3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=296890437]
+transform = Transform3D(0.9999999, 2.3136074e-08, 8.174402e-08, -8.174398e-08, -5.9604645e-08, 0.9999999, 2.3136066e-08, -1, -8.940697e-08, 11.666676, 0, -1.999999)
+collision_layer = 0
+monitorable = false
+
+[node name="EntryCollisionShape3D" type="CollisionShape3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkEntry" unique_id=1179257936]
+transform = Transform3D(0.33333352, -1.7763568e-15, -2.220446e-15, 0, 0.33333337, 0, 0, -1.4901161e-08, 0.3333334, 0, 0, -1.9073486e-06)
+shape = SubResource("CylinderShape3D_25qyq")
+debug_color = Color(0.7995689, 0.2603711, 0.83041835, 0.41960785)
+
+[node name="WallWalkExit" type="Area3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=2112760608]
+transform = Transform3D(0.9999999, 2.3136074e-08, 8.174402e-08, -8.174398e-08, -5.9604645e-08, 0.9999999, 2.3136066e-08, -1, -8.940697e-08, 11.666676, 0, -2.666665)
+collision_layer = 0
+monitorable = false
+
+[node name="ExitCollisionShape3D2" type="CollisionShape3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkExit" unique_id=1861703689]
+transform = Transform3D(0.33333352, -1.7763568e-15, -2.220446e-15, 0, 0.33333337, 0, 0, -1.4901161e-08, 0.3333334, 0, 0, -1.9073486e-06)
+shape = SubResource("CylinderShape3D_vh2ce")
+debug_color = Color(0.6414723, 0.52403355, 0.01579632, 0.41960785)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=1359166421]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.55887127, 0, 0)
@@ -71,13 +101,44 @@ light_bake_mode = 1
 light_cull_mask = 4294967292
 omni_range = 16.386738
 
-[node name="Ominous" type="FogVolume" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=401751183]
-transform = Transform3D(0, -0.33333334, 0, 0.33333334, 0, 0, 0, 0, 0.33333334, -0.62280273, 0, -0.88584805)
-visible = false
-layers = 4
-size = Vector3(18.5, 11.26, 10.87)
-shape = 0
-material = SubResource("FogMaterial_vo0me")
+[node name="CandleBlowOut" type="Area3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=482230269]
+transform = Transform3D(-0.50291437, 0, 0.86433625, -2.9802322e-08, 1, 0, -0.86433625, 0, -0.5029144, -5.2145925, 1.8638369e-06, -5.275847)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/CandleBlowOut" unique_id=812870244]
+transform = Transform3D(0.9999995, -3.2782555e-07, -5.662441e-07, -1.4901161e-07, 5.5134296e-07, 0.99999964, 0, -1, -3.874302e-07, 0, 0, 0)
+shape = SubResource("CylinderShape3D_36lar")
+debug_color = Color(0.99854773, 0, 0.1508342, 0.41960785)
+
+[node name="LoadLevel" type="Area3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2" unique_id=1201227778]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -3.0762243, 1.2144446e-06, 2.3106413)
+collision_layer = 0
+monitorable = false
+
+[node name="LevelLoader" type="Node" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/LoadLevel" unique_id=981021765 node_paths=PackedStringArray("old_level_root")]
+script = ExtResource("5_uwfqq")
+old_level_root = NodePath("../../../../..")
+transition_type = 2
+metadata/_custom_type_script = "uid://blngdvklqxsov"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnailLevel/Shell_interior/ShellStaticBody3D2/LoadLevel" unique_id=856917591]
+transform = Transform3D(1, -2.9802322e-08, 0, 0, -2.9802322e-08, 1, 0, -1, -1.7881393e-07, 0, 0, 0)
+shape = SubResource("CylinderShape3D_uwfqq")
+debug_color = Color(0.99854773, 0, 0.1508342, 0.41960785)
+
+[node name="OminousAudio" type="AudioStreamPlayer3D" parent="SnailLevel/Shell_interior" index="1" unique_id=1979899665]
+stream = ExtResource("7_qkgko")
+volume_db = 10.0
+max_db = 6.0
+max_distance = 30.0
+bus = &"Sounds"
+parameters/looping = true
+
+[node name="ShellAmbienceHandler" type="Node" parent="SnailLevel/Shell_interior" index="2" unique_id=542627047 node_paths=PackedStringArray("ominous_audio", "crickets_audio")]
+script = ExtResource("8_uxkjp")
+ominous_audio = NodePath("../OminousAudio")
+crickets_audio = NodePath("../../../Crickets")
 
 [node name="StaticBody3D" parent="SnailLevel/ShellStand" parent_id_path=PackedInt32Array(484369558, 564965072) index="0" unique_id=2092933123]
 collision_layer = 4
@@ -117,10 +178,14 @@ volume_db = -10.0
 autoplay = true
 bus = &"Ambience"
 
-[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_entered"]
-[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="ChangeFootsteps" method="_on_wall_walking_zone_body_entered" unbinds=1]
-[connection signal="body_exited" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_exited"]
-[connection signal="body_exited" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkEntry" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_entered"]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkEntry" to="ChangeFootsteps" method="_on_wall_walking_zone_body_entered" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkEntry" to="SnailLevel/Shell_interior/ShellAmbienceHandler" method="_on_wall_walk_entry_body_entered" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkExit" to="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkingZone" method="_on_body_exited"]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkExit" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/WallWalkExit" to="SnailLevel/Shell_interior/ShellAmbienceHandler" method="_on_wall_walk_exit_body_entered" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/CandleBlowOut" to="EnableCandle" method="blow_out_candle" unbinds=1]
+[connection signal="body_entered" from="SnailLevel/Shell_interior/ShellStaticBody3D2/LoadLevel" to="SnailLevel/Shell_interior/ShellStaticBody3D2/LoadLevel/LevelLoader" method="trigger" unbinds=1]
 [connection signal="ready" from="ChangeFootsteps" to="ChangeFootsteps" method="_on_wall_walking_zone_body_exited"]
 
 [editable path="SnailLevel"]

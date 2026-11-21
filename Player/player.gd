@@ -5,7 +5,7 @@ signal interaction_cursor_toggled(is_in_range: bool) ## signal to indicate that 
 
 # Movement constants
 const JUMP_VELOCITY: float = 3.5
-const BASE_MOVE_SPEED: float = 2.0
+const BASE_MOVE_SPEED: float = 3.0
 const MIDAIR_ADJUST_SPEED: float = 0.2
 const FLOOR_FRICTION: float = 0.5
 const AIR_FRICTION: float = 0.05

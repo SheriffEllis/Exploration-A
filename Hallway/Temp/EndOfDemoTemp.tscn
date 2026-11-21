@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dnjtcvaxr54dt"]
 
-[ext_resource type="Material" uid="uid://b6akvpo2j3p0o" path="res://Materials/Hallway/Ash.tres" id="1_8i0ue"]
-[ext_resource type="Script" uid="uid://cid1fd0tllob3" path="res://Hallway/hallway_level.gd" id="1_ccog5"]
-[ext_resource type="AudioStream" uid="uid://bj0k15hdynxxt" path="res://Audio/joke/YAY.mp3" id="2_lqij4"]
-[ext_resource type="Texture2D" uid="uid://u3fu7fx13qrr" path="res://Materials/Textures/Decals/Tree.png" id="3_0ntow"]
-[ext_resource type="SystemFont" uid="uid://bop7pre4dda1a" path="res://UI/game_ui/courier_new.tres" id="4_4t5lm"]
-[ext_resource type="Script" uid="uid://8veeivhxodjy" path="res://Props/prop.gd" id="5_mneau"]
-[ext_resource type="Material" uid="uid://cs8rxkxmyay11" path="res://Materials/Room/Cushion.tres" id="6_ccog5"]
+[ext_resource type="Script" uid="uid://cid1fd0tllob3" path="res://Hallway/hallway_level.gd" id="1_pxqvy"]
+[ext_resource type="Material" uid="uid://b6akvpo2j3p0o" path="res://Materials/Hallway/Ash.tres" id="2_836f3"]
+[ext_resource type="Script" uid="uid://dwaeg4rdlotk2" path="res://Hallway/Temp/turn_on_light.gd" id="2_hb2kc"]
+[ext_resource type="AudioStream" uid="uid://bj0k15hdynxxt" path="res://Audio/joke/YAY.mp3" id="3_hb2kc"]
+[ext_resource type="Texture2D" uid="uid://u3fu7fx13qrr" path="res://Materials/Textures/Decals/Tree.png" id="4_5hrll"]
+[ext_resource type="SystemFont" uid="uid://bop7pre4dda1a" path="res://UI/game_ui/courier_new.tres" id="5_wgh1e"]
+[ext_resource type="Script" uid="uid://8veeivhxodjy" path="res://Props/prop.gd" id="6_axqjh"]
+[ext_resource type="Material" uid="uid://cs8rxkxmyay11" path="res://Materials/Room/Cushion.tres" id="7_48hhp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f63gx"]
 size = Vector3(133, 165.009, 102)
@@ -16,21 +17,25 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_41yps"]
-material = ExtResource("6_ccog5")
+material = ExtResource("7_48hhp")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_em8vw"]
 
 [node name="EndOfDemo" type="Node3D" unique_id=752284553 node_paths=PackedStringArray("starting_location")]
-script = ExtResource("1_ccog5")
+script = ExtResource("1_pxqvy")
 starting_location = NodePath("StartingPosition")
+override_rotation = true
 metadata/_custom_type_script = "uid://cid1fd0tllob3"
+
+[node name="TurnOnLight" type="Node" parent="." unique_id=717187966]
+script = ExtResource("2_hb2kc")
 
 [node name="StartingPosition" type="Marker3D" parent="." unique_id=1074287984]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.8806516, 0)
 
 [node name="MainCSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=399722429]
 layers = 4
-material_override = ExtResource("1_8i0ue")
+material_override = ExtResource("2_836f3")
 use_collision = true
 collision_layer = 4
 
@@ -47,7 +52,7 @@ shape = SubResource("BoxShape3D_f63gx")
 
 [node name="YAY" type="AudioStreamPlayer3D" parent="MainCSGCombiner3D/RegularReverb" unique_id=301491776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7304583, 2.9651327, 0)
-stream = ExtResource("2_lqij4")
+stream = ExtResource("3_hb2kc")
 max_db = 0.0
 bus = &"LargeRooms"
 
@@ -62,7 +67,7 @@ size = Vector3(20, 11.146973, 20)
 [node name="Decal" type="Decal" parent="MainCSGCombiner3D/EntryHallway" unique_id=200151626]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -9.666744)
 size = Vector3(10, 2, 10)
-texture_albedo = ExtResource("3_0ntow")
+texture_albedo = ExtResource("4_5hrll")
 modulate = Color(0.9019608, 0.9019608, 0.84313726, 1)
 albedo_mix = 0.15
 upper_fade = 0.0
@@ -75,7 +80,7 @@ double_sided = false
 texture_filter = 4
 text = "You da weiner :)
 End of the game so far."
-font = ExtResource("4_4t5lm")
+font = ExtResource("5_wgh1e")
 font_size = 64
 
 [node name="Prop" type="RigidBody3D" parent="." unique_id=1226371590]
@@ -84,7 +89,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop" unique_id=96166760]
@@ -99,7 +104,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop2" unique_id=405406106]
@@ -114,7 +119,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop3" unique_id=106554276]
@@ -129,7 +134,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop4" unique_id=357652250]
@@ -144,7 +149,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop5" unique_id=1468292467]
@@ -159,7 +164,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop6" unique_id=420789742]
@@ -174,7 +179,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop7" unique_id=245729215]
@@ -189,7 +194,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop8" unique_id=30083156]
@@ -204,7 +209,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop9" unique_id=1842824799]
@@ -219,7 +224,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop10" unique_id=462657143]
@@ -234,7 +239,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop11" unique_id=992088647]
@@ -249,7 +254,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop12" unique_id=411106233]
@@ -264,7 +269,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop13" unique_id=445218293]
@@ -279,7 +284,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop14" unique_id=1811411534]
@@ -294,7 +299,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop15" unique_id=16644187]
@@ -309,7 +314,7 @@ collision_layer = 6
 collision_mask = 5
 mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_mneau")
-script = ExtResource("5_mneau")
+script = ExtResource("6_axqjh")
 metadata/_custom_type_script = "uid://8veeivhxodjy"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Prop16" unique_id=1877308611]

@@ -8,6 +8,8 @@ signal resumed
 
 signal floor_changed(new_sound: AudioStream)
 signal cam_cull_mask_changed(layer_num: int, new_value: bool)
+signal wind_sound_on
+signal wind_sound_off
 signal flashlight_turned_on
 signal flashlight_turned_off
 signal flicker_triggered

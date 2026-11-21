@@ -8,6 +8,9 @@ func _ready() -> void:
 	var location : Marker3D = GameGlobals.player.get_node("YawPivot/PitchPivot/CandleLocation")
 	location.add_child(candle)
 
+func blow_out_candle() -> void:
+	candle.is_lit = false
+
 func _exit_tree() -> void:
 	candle.queue_free()
 	Events.flashlight_collected.emit()

@@ -1,7 +1,74 @@
-[gd_scene format=3 uid="uid://cp06nqc5sus67"]
+[gd_scene format=4 uid="uid://cp06nqc5sus67"]
 
-[ext_resource type="PackedScene" uid="uid://bagnnoar1vdh7" path="res://Props/candle.glb" id="1_r023s"]
 [ext_resource type="Script" uid="uid://dljtf0a2g086r" path="res://Props/candle_flicker.gd" id="2_cuiqv"]
+[ext_resource type="AudioStream" uid="uid://bvqson41o24ot" path="res://Audio/blow-out-candle.ogg" id="2_tfdwd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kqepq"]
+resource_name = "Candle"
+albedo_color = Color(0.7641746, 0.69920945, 0.55619085, 1)
+roughness = 0.34166667
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7f2o8"]
+resource_name = "Wick"
+cull_mode = 2
+albedo_color = Color(0.31110138, 0.2752208, 0.235705, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_47i2n"]
+_surfaces = [{
+"aabb": AABB(-0.042896837, 7.450581e-09, -0.04400001, 0.085793674, 0.1360001, 0.08364265),
+"format": 34896613377,
+"index_count": 72,
+"index_data": PackedByteArray("AAAIAAIAAAAJAAgABgACAAgACQAGAAgAAwAAAAIAAwAJAAAAAwACAAcACQAFAAYACgADAAcACgAJAAMAAgALAAcACgAHAAsADAACAAYABQAMAAYAAgAMAAsACQANAAUACQAKAA0ABQANAAwABAAKAAsADQAKAAQABAALAAEADQAEAAEACwAMAAEADQABAAwA"),
+"lods": [0.03288323, PackedByteArray("AAAFAAIAAwAFAAAAAwAAAAIABQAGAAIABQADAAQABQAEAAYAAwACAAcABAABAAYABAADAAEAAgAGAAEAAwAHAAEAAgABAAcA"), 0.09113623, PackedByteArray("AAABAAIAAwACAAEAAwAAAAIAAAAEAAEABAADAAEAAAADAAQA")],
+"name": "Candle",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 14,
+"vertex_data": PackedByteArray("/38AAAAAAAAIR/////8AAP9///8AAAAAWhkAALQyAAAIRwAA//8AAP//AAChpAAA/////6GkAABaGf//tDIAAKTm//+0MgAApOYAALQyAAAAAAAAoaQAAAAA//+hpAAA9rj/////AAD2uAAA//8AAA==")
+}, {
+"aabb": AABB(-0.0047560628, 0.13268928, -0.005560436, 0.011386218, 0.022504762, 0.00969544),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAAAAIABAACAAMAAAAFAAEAAAAEAAUABQADAAEABQAEAAMA"),
+"name": "Wick",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("GnUAAAAAAABfcv//8ZQAACYu8/boJwAAAAAV96alAAAkF0UA//8AAP//ahL83QAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w1t14"]
+resource_name = "candle_Cylinder_026"
+_surfaces = [{
+"aabb": AABB(-0.042896837, 7.450581e-09, -0.04400001, 0.085793674, 0.1360001, 0.08364265),
+"attribute_data": PackedByteArray("////f7ZtAAD//wAAtm3/f5Ik/38AAAAAAAD/f/+/joL2j7CZVqVa99q2/3/atgAAkiQAAP8/joJXJVr39g+wmeV7q83l+6vNbNsAAGzb/39IkgAASJL/fyRJAAAkSf9/CHCwmahaWvcZBKvNCPCwmRmEq82n2lr3"),
+"format": 34896613399,
+"index_count": 72,
+"index_data": PackedByteArray("AAASAAIAAAATABIAEwALABIAEwAKAAsACgAUAAsACgAVABQAFQABABQAFQADAAEAAwAWAAEAAwAXABYAFwAMABYAFwAEAAwABAAFAAwABAAGAAUAEAANABgAGQANABAADQAZABoAGgAZAA4ADQAaAA8ACAAbAAcAHAAbAAgAGwAcAB0AHQAcAAkAGwAdABEA"),
+"lods": [0.03288323, PackedByteArray("AAAKAAIACgALAAIACgADAAsAAwABAAsAAwAEAAEABAAMAAEABAAFAAwABAAGAAUADQAOAA8ADQAQAA4ACAARAAcAEQAIAAkA"), 0.09113623, PackedByteArray("AAABAAIAAAADAAEAAwAEAAEABAAFAAEABAAGAAUABwAIAAkA")],
+"material": SubResource("StandardMaterial3D_kqepq"),
+"name": "Candle",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("/38AAAAAHPwIR/////+roP9///8AABz8CEcAAP//q6BaGQAAtDKY3f9///8AABz8/38AAAAAHPz/fwAAAABPG1oZAAC0MrkiCEcAAP//gl///wAAoaRQvP////+hpFC8Whn//7QymN3/f///AACv5AhH/////3ygWhn//7QyRd3/////oaQqvv//AAChpNRBpOb//7QymN2k5gAAtDKY3fa4/////6ug9rgAAP//q6AAAP//oaRQvAAAAAChpFC8pOb//7QyRd32uP////98oAAA//+hpCq+pOYAALQyuSIAAAAAoaTUQfa4AAD//4JfdnNcKvPDh6xcqokMiCwKvG5U1fGIjKLVolV18wAA/38kKxqO7jFApK5gSjhJuFAfKI5u1P///3+92+6x5PEkq5+9PVrBJZ89kKspDtZxkCt20/RDCzx3U1CftMe1R67g2tTkcRDOvls92l/CGg7aVF9CwaVBJBBO")
+}, {
+"aabb": AABB(-0.0047560628, 0.13268928, -0.005560436, 0.011386218, 0.022504762, 0.00969544),
+"attribute_data": PackedByteArray("//+PyVTV/3////9/VNWPyamq/3+pqo/J/3//f/9/j8mZuv//ZIX///+fCMv/3wjLZMX//5n6//8="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABQAGAAQABQAHAAYACAAJAAoACwAMAA0A"),
+"material": SubResource("StandardMaterial3D_7f2o8"),
+"name": "Wick",
+"primitive": 3,
+"uv_scale": Vector4(2, 1.74, 0, 0),
+"vertex_count": 14,
+"vertex_data": PackedByteArray("GnUAAAAAMPpfcv//8ZQSuSYu8/boJwT9//9qEvzdQ7EAABX3pqUEriQXRQD//+KrJi7z9ugn7fAadQAAAAC09F9y///xlNe1AAAV96aldLQmLvP26Cfj6Bp1AAAAAK8YJBdFAP//v1b//2oS/N0pTENqTy84w6IoTbrMIkdojCdqrfbIzD1M3LGcZc8mR0vdY8XhUsLZLcl4+e2PDQ8ydfJDaLGPO5Aq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_47i2n")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuiqv"]
 resource_name = "Candle"
@@ -159,17 +226,19 @@ shader_parameter/noise_frequency = 1.0
 material = SubResource("ShaderMaterial_cuiqv")
 size = Vector2(0.1, 0.1)
 
-[node name="candle" unique_id=1248241946 instance=ExtResource("1_r023s")]
-
-[node name="Candle" parent="." index="0" unique_id=926709967 node_paths=PackedStringArray("true_light", "fake_light")]
+[node name="Candle" type="MeshInstance3D" unique_id=926709967 node_paths=PackedStringArray("true_light", "fake_light", "flame", "blow_out_sfx")]
+transform = Transform3D(1, 0, 0, 0, 1.5192412, 0, 0, 0, 1, 0, 0, 0)
 layers = 8
+mesh = SubResource("ArrayMesh_w1t14")
 surface_material_override/0 = SubResource("StandardMaterial3D_cuiqv")
 surface_material_override/1 = SubResource("StandardMaterial3D_tfdwd")
 script = ExtResource("2_cuiqv")
 true_light = NodePath("TrueLight")
 fake_light = NodePath("FakeLight")
+flame = NodePath("Flame")
+blow_out_sfx = NodePath("BlowOutAudio")
 
-[node name="TrueLight" type="OmniLight3D" parent="Candle" index="0" unique_id=1737406006]
+[node name="TrueLight" type="OmniLight3D" parent="." unique_id=1737406006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014742799, 0.1531656, -0.0018305331)
 layers = 7
 light_color = Color(1, 0.79607844, 0.49019608, 1)
@@ -179,7 +248,7 @@ light_cull_mask = 4294967287
 omni_range = 40.0
 omni_attenuation = 2.0
 
-[node name="FakeLight" type="SpotLight3D" parent="Candle" index="1" unique_id=1319560377]
+[node name="FakeLight" type="SpotLight3D" parent="." unique_id=1319560377]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.6289494, 0)
 layers = 8
 light_color = Color(1, 0.79607844, 0.49019608, 1)
@@ -189,6 +258,10 @@ light_cull_mask = 4293918728
 spot_range = 1.0
 spot_angle = 4.5048757
 
-[node name="Flame" type="MeshInstance3D" parent="Candle" index="2" unique_id=1972543137]
+[node name="Flame" type="MeshInstance3D" parent="." unique_id=1972543137]
 transform = Transform3D(1, 0, 0, 0, -2.8771856e-08, -0.65822333, 0, 1, -4.371139e-08, -0.002753377, 0.175684, 0.0017133765)
 mesh = SubResource("PlaneMesh_r023s")
+
+[node name="BlowOutAudio" type="AudioStreamPlayer" parent="." unique_id=1738574754]
+stream = ExtResource("2_tfdwd")
+bus = &"Sounds"
