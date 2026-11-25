@@ -73,7 +73,7 @@ func _on_volume_slider_value_changed(value: float) -> void:
 
 
 func _on_fov_slider_value_changed(value: float) -> void:
-	GameGlobals.player.camera.default_fov = value
+	#GameGlobals.player.camera.default_fov = value
 	GameGlobals.player.camera.fov = value
 
 

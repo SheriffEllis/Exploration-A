@@ -2,22 +2,30 @@
 	- Put up black screen to hide loading save
 	- Add dog/cat bowl to house interior
 - Update Controls
-	- Change flashlight and camera controls to be more intuitive.
+	X Change camera controls to be more intuitive.
+		X camera should always be visible when an image has been captured
+		X hold LMB to viewfind then release to capture image. RMB to delete image and put camera down.
+		X zoom should use the camera instead of navidson's incredible eyes
 	- Add icons for controls
+	- Update tutorial text for controls
 - Implement keys
 	- Level 0
 	- Level 1
 	- Level 2
 	- Level 3
 	- Level 4
+- Fix level 1: Learning the basics
+	- Implement a state machine for that one camera tutorial
+	- Generic symbol that looks less like a key? numerals? (and repurpose old one for actual keys)
+	- Doors that have been captured by camera should be unshaded when flashlight is off?
 - Fix level 2: branches.
-	- Fix new higher walk speed overcoming the fall trap.
+	X Fix new higher walk speed overcoming the fall trap.
 - Improve level 3: the well.
 	- Add stairs.
 	- Add obstacle courses.
-	- Add optional obstacle course.
+	- Add optional obstacle course. (hall of Egress?)
 - Improve level 4: the shell.
-	- Reduce Wind sfx.
+	X Reduce Wind sfx.
 	- Add lights to village and trail.
 	- Edit skybox
 	- Implement lockbox

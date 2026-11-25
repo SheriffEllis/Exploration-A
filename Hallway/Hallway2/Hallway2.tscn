@@ -89,7 +89,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, -2.265, -9.97)]
+"values": [Vector3(2.3841858e-07, -2.2649994, -5.970001)]
 }
 
 [sub_resource type="Animation" id="Animation_uhid3"]
@@ -105,7 +105,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -2.265, -9.97), Vector3(-6, -2.265, -9.97)]
+"values": [Vector3(2.3841858e-07, -2.2649994, -5.970001), Vector3(-5.9999995, -2.2649994, -5.970001)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_23rmv"]
@@ -116,10 +116,10 @@ _data = {
 
 [sub_resource type="BoxMesh" id="BoxMesh_qk8do"]
 material = ExtResource("1_mhruj")
-size = Vector3(20, 2.265, 3)
+size = Vector3(28, 2.265, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qk8do"]
-size = Vector3(20, 2.265, 3)
+size = Vector3(28, 2.265, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uhid3"]
 size = Vector3(7, 3, 1)
@@ -1018,17 +1018,17 @@ layers = 4
 size = Vector3(3, 2.265, 60.585)
 
 [node name="ExitHallwayHole" type="CSGBox3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway" unique_id=1791245542]
-transform = Transform3D(0.9999952, 0, 7.81597e-14, 0, 1, 0, -7.81597e-14, 0, 0.9999952, -7.792287e-13, -73.52754, -9.969651)
+transform = Transform3D(0.9999951, 0, 7.81597e-14, 0, 1, 0, -7.81597e-14, 0, 0.9999951, 2.3841858e-07, -73.527534, -5.9696503)
 visibility_parent = NodePath("../..")
 layers = 4
-size = Vector3(3, 149.32, 20)
+size = Vector3(3, 149.32, 28)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway" unique_id=14079593]
 root_node = NodePath("../SlidingFloor")
 libraries/ = SubResource("AnimationLibrary_23rmv")
 
 [node name="SlidingFloor" type="AnimatableBody3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway" unique_id=1558309459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.265, -9.97)
+transform = Transform3D(0.9999997, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 0.9999997, 2.3841858e-07, -2.2649994, -5.970001)
 collision_layer = 4
 collision_mask = 0
 
@@ -1048,7 +1048,7 @@ pitch_scale = 0.9
 bus = &"LargeRooms"
 
 [node name="TriggerFloor" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway" unique_id=750760725]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.97)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.3841858e-07, 0, -5.970001)
 monitorable = false
 script = ExtResource("3_t1cju")
 dialogue_text_queue = Array[String](["What? No!"])
@@ -1058,7 +1058,7 @@ metadata/_custom_type_script = "uid://b4y7xjthpmsm5"
 shape = SubResource("BoxShape3D_uhid3")
 
 [node name="LoadLevel3" type="Area3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway" unique_id=914533885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.914345, -9.97)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.3841858e-07, -10.914345, -5.970001)
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway/LoadLevel3" unique_id=1295165302]
