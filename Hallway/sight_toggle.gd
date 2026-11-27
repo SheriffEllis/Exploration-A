@@ -23,14 +23,14 @@ func is_observed() -> bool:
 ## NOTE: if image capture method is ever changed to allow capture while an image 
 ## is already taken, is_observed() can no longer be used here
 func _on_image_captured() -> void:
-	if is_observed(): is_on_camera = true
+	if is_observed(): 
+		is_on_camera = true
+		hidden_doorframe.highlight_on()
+		hidden_doorframe.apply_highlight_on()
 
 func _on_image_deleted() -> void:
 	is_on_camera = false
-
-#func _on_flashlight_turned_off() -> void:
-	#if is_on_screen() and not is_on_camera:
-		#unobserved.emit(self)
+	hidden_doorframe.highlight_off()
 
 func _on_screen_exited() -> void: #NOTE: occlusion culling is required to prevent seeing doors through walls
 	if GameGlobals.player.flashlight.visible and not (is_on_camera or hidden_doorframe.is_occupied):

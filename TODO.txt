@@ -37,3 +37,4 @@
 	- Find an appropriate sound.
 	- Escape sequence.
 	- Ending cutscene.
+- Bake all static level geometry into occluders

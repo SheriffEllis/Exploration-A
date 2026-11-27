@@ -45,6 +45,7 @@ var is_open := false
 var tween : Tween
 
 func _ready() -> void:
+	super()
 	is_interactable = is_interactable # cannot use setter method before children have been initialiased
 	door_mesh.layers = layers
 	eye_decal.layers = layers
@@ -67,6 +68,8 @@ func _ready() -> void:
 		EntangleType.ARBITRARY_3: entangle_decal.texture_albedo = preload(DECAL_FOLDER+"ArbitrarySymbol3.png")
 		EntangleType.ARBITRARY_4: entangle_decal.texture_albedo = preload(DECAL_FOLDER+"ArbitrarySymbol4.png")
 		_: push_error("Invalid Entanglement Type")
+	eye_decal.texture_emission = eye_decal.texture_albedo
+	entangle_decal.texture_emission = eye_decal.texture_albedo
 
 
 func _on_key_collected(collected_key_id: int) -> void:
@@ -97,3 +100,15 @@ func toggle_door(is_on: bool) -> void:
 
 func is_door_visible() -> bool:
 	return get_parent().visible and is_interactable
+
+func apply_highlight_on() -> void:
+	super()
+	door_mesh.material_override = unshaded_material
+	#eye_decal.emission_energy = 1.0
+	#entangle_decal.emission_energy = 1.0
+	#create_tween().tween_property(eye_decal, "emission_energy", 0.0, 0.5)
+	#create_tween().tween_property(entangle_decal, "emission_energy", 0.0, 0.5)
+
+func apply_highlight_off() -> void:
+	super()
+	door_mesh.material_override = null

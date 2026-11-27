@@ -19,6 +19,11 @@ func _on_entangled_door_toggled(is_on: bool) -> void:
 		if is_inverted: is_on = not is_on
 		toggle_door(is_on, false) # don't emit signal to prevent infinite signal loop
 
+func _on_image_captured() -> void:
+	super()
+	for entangled_toggle : SightToggle in entangled_toggles:
+		if entangled_toggle.is_on_camera:
+			hidden_doorframe.highlight_on()
 
 func _on_flashlight_turned_off() -> void:
 	if is_on_screen(): # don't cycle doors that aren't being observed: could cause doors the player isn't aware of to toggle
