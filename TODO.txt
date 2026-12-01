@@ -17,13 +17,17 @@
 - Fix level 1: Learning the basics
 	- Implement a state machine for that one camera tutorial
 	- Generic symbol that looks less like a key? numerals? (and repurpose old one for actual keys)
-	- Doors that have been captured by camera should be unshaded when flashlight is off?
+	X Doors that have been captured by camera should be unshaded when flashlight is off?
 - Fix level 2: branches.
 	X Fix new higher walk speed overcoming the fall trap.
 - Improve level 3: the well.
 	- Add stairs.
 	- Add obstacle courses.
 	- Add optional obstacle course. (hall of Egress?)
+	X FIX pedestals being changed from csg cylinder to meshinstance break all decals and sightoggles for some reason
+		[Reason was quantum objects hid their parent by default, the pedestal parent was a node3d containing all objects in the scene.]
+	X FIX pedestals are not properly entangled with corresponding doors. If door hide probability is more than 0, the door disappears while entangled pedestal still observed.
+		[Reason was recessive entangled objects were processing signal before dominant due to being earlier on node list. Deferred signal fixed issue.]
 - Improve level 4: the shell.
 	X Reduce Wind sfx.
 	- Add lights to village and trail.

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://fho1rtl4pjun"]
+
+[ext_resource type="Script" uid="uid://1llujaochajt" path="res://Hallway/quantum_object.gd" id="1_3ep0o"]
+[ext_resource type="ArrayMesh" uid="uid://bue7hac2ha0sg" path="res://Props/Pedestal.mesh" id="1_n7nnq"]
+[ext_resource type="Texture2D" uid="uid://cmi2fydlbooym" path="res://Materials/Textures/Decals/Eye.png" id="2_n7nnq"]
+[ext_resource type="Texture2D" uid="uid://bc4l3un4tshf1" path="res://Materials/Textures/Decals/ArbitrarySymbol2.png" id="3_g6de4"]
+[ext_resource type="Shape3D" uid="uid://bdebabdtdcutw" path="res://Props/Pedestal.shape" id="5_n7nnq"]
+
+[node name="Pedestal" type="MeshInstance3D" unique_id=1346989343]
+mesh = ExtResource("1_n7nnq")
+script = ExtResource("1_3ep0o")
+
+[node name="DecalEye" type="Decal" parent="." unique_id=1886074981]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 1.5688784e-08, 0, 0.2168274)
+layers = 4
+size = Vector3(0.6, 0.5, 0.6)
+texture_albedo = ExtResource("2_n7nnq")
+modulate = Color(0.09803922, 0.09803922, 0.15686275, 1)
+albedo_mix = 0.9
+upper_fade = 0.0
+lower_fade = 0.0
+cull_mask = 1048567
+
+[node name="DecalEntangle" type="Decal" parent="." unique_id=1990104257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49227524, 0)
+layers = 4
+size = Vector3(1, 0.05, 1)
+texture_albedo = ExtResource("3_g6de4")
+modulate = Color(0.09803922, 0.09803922, 0.15686275, 1)
+albedo_mix = 0.9
+upper_fade = 0.0
+lower_fade = 0.0
+cull_mask = 1048567
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1007947767]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2056358563]
+shape = ExtResource("5_n7nnq")

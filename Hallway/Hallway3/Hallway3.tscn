@@ -4,10 +4,11 @@
 [ext_resource type="Material" uid="uid://b6akvpo2j3p0o" path="res://Materials/Hallway/Ash.tres" id="1_npesk"]
 [ext_resource type="PackedScene" uid="uid://bds6av1fgprh6" path="res://Props/Interactables/door.tscn" id="2_fqxm8"]
 [ext_resource type="Texture2D" uid="uid://cmi2fydlbooym" path="res://Materials/Textures/Decals/Eye.png" id="5_uy1xx"]
+[ext_resource type="ArrayMesh" uid="uid://bue7hac2ha0sg" path="res://Props/Pedestal.mesh" id="5_vui13"]
 [ext_resource type="Texture2D" uid="uid://bc4l3un4tshf1" path="res://Materials/Textures/Decals/ArbitrarySymbol2.png" id="6_gegf5"]
-[ext_resource type="Texture2D" uid="uid://hrtvcan7fnmt" path="res://Materials/Textures/Well_OnyxDimmed512x512.png" id="7_lel3a"]
 [ext_resource type="Script" uid="uid://1llujaochajt" path="res://Hallway/quantum_object.gd" id="9_ejruh"]
 [ext_resource type="Texture2D" uid="uid://b7pp2lxk7pqpt" path="res://Materials/Textures/Decals/ArbitrarySymbol3.png" id="9_lel3a"]
+[ext_resource type="Shape3D" uid="uid://bdebabdtdcutw" path="res://Props/Pedestal.shape" id="10_grxkj"]
 [ext_resource type="PackedScene" uid="uid://s6cq51cga2x5" path="res://Hallway/Models/Well.glb" id="10_yg8ep"]
 [ext_resource type="Script" uid="uid://bhljyfdcv7r0o" path="res://Hallway/sight_toggle_independent.gd" id="10_yv4ix"]
 [ext_resource type="Texture2D" uid="uid://cl8rl7374vw88" path="res://Materials/Textures/Decals/Spiral.png" id="11_0psa4"]
@@ -24,15 +25,6 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f63gx"]
 size = Vector3(285.9, 160.083, 200)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yv4ix"]
-resource_name = "Well"
-albedo_texture = ExtResource("7_lel3a")
-metallic_specular = 0.2
-roughness = 0.3
-uv1_scale = Vector3(0.148, 0.148, 0.148)
-uv1_triplanar = true
-texture_filter = 2
 
 [sub_resource type="BoxOccluder3D" id="BoxOccluder3D_17ght"]
 size = Vector3(104.94828, 32.98637, 5.6405845)
@@ -299,7 +291,6 @@ script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../../../Well/Requisite")
 entangled_toggles = [NodePath("../../../../Objects/SightToggleIndependent")]
 appear_probability = 0.0
-hide_probability = 0.0
 hidden_doorframe = NodePath("../PuzzleExitDoorway1/Doorframe")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
@@ -355,7 +346,6 @@ script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../../../Well/Requisite")
 entangled_toggles = [NodePath("../../../../Objects/SightToggleIndependent2")]
 appear_probability = 0.0
-hide_probability = 0.0
 hidden_doorframe = NodePath("../PuzzleExitDoorway1/Doorframe")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
@@ -397,12 +387,8 @@ transform = Transform3D(-1.0927847e-08, 0.25, 1.0927847e-08, 0, -1.0927847e-08, 
 polygon = PackedVector2Array(0, 9, 1, 5, 2, 2, 3.7, -1.3000001, 6, -5, 9, -9, 5, -6, 1.3000001, -3.7, -2, -2, -5, -1, -9, 0)
 depth = 16.0
 
-[node name="Objects" type="CSGCombiner3D" parent="." unique_id=1581026977]
+[node name="Objects" type="Node3D" parent="." unique_id=1610208396]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -35.85219, 0)
-layers = 4
-material_override = SubResource("StandardMaterial3D_yv4ix")
-use_collision = true
-collision_layer = 4
 
 [node name="SightToggleIndependent" type="VisibleOnScreenNotifier3D" parent="Objects" unique_id=1180318142 node_paths=PackedStringArray("prerequisite", "hidden_doorframe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7001383e-06, 2.4582863, -38.89463)
@@ -410,7 +396,7 @@ layers = 32
 aabb = AABB(-0.55645454, -0.5235108, -0.5536112, 1.1129091, 1.0470216, 1.1072224)
 script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../Well/Requisite")
-hidden_doorframe = NodePath("../Pedestal/Pedestal")
+hidden_doorframe = NodePath("../Pedestal1")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="Objects" unique_id=644266411]
@@ -418,28 +404,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9624067e-06, 2.4582863, -26
 layers = 32
 occluder = SubResource("BoxOccluder3D_17ght")
 
-[node name="Pedestal" type="CSGCylinder3D" parent="Objects" unique_id=1926692751]
+[node name="Pedestal1" type="MeshInstance3D" parent="Objects" unique_id=601300903 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7001383e-06, 2.4582863, -38.89463)
-radius = 0.316
-height = 0.80049324
-sides = 16
-
-[node name="Pedestal" type="MeshInstance3D" parent="Objects/Pedestal" unique_id=601300903]
+layers = 4
+mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
+hide_parent = false
+collision_shape = NodePath("StaticBody3D/CollisionShape3D")
 
-[node name="Bottom" type="CSGCylinder3D" parent="Objects/Pedestal" unique_id=273931657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4736557, 0)
-radius = 0.55371094
-height = 0.24435425
-sides = 16
-
-[node name="Top" type="CSGCylinder3D" parent="Objects/Pedestal" unique_id=809015697]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4133339, 0)
-radius = 0.453125
-height = 0.1496582
-smooth_faces = false
-
-[node name="Decal" type="Decal" parent="Objects/Pedestal" unique_id=1675653439]
+[node name="Decal" type="Decal" parent="Objects/Pedestal1" unique_id=1675653439]
 transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 1.5688784e-08, 0, 0.2168274)
 layers = 4
 size = Vector3(0.6, 0.5, 0.6)
@@ -450,7 +423,7 @@ upper_fade = 0.0
 lower_fade = 0.0
 cull_mask = 1048567
 
-[node name="Decal2" type="Decal" parent="Objects/Pedestal" unique_id=1692555434]
+[node name="Decal2" type="Decal" parent="Objects/Pedestal1" unique_id=1692555434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49227524, 0)
 layers = 4
 size = Vector3(1, 0.05, 1)
@@ -461,13 +434,13 @@ upper_fade = 0.0
 lower_fade = 0.0
 cull_mask = 1048567
 
-[node name="ExclusionArea" type="Area3D" parent="Objects/Pedestal" unique_id=1542357742]
+[node name="ExclusionArea" type="Area3D" parent="Objects/Pedestal1" unique_id=1542357742]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal/ExclusionArea" unique_id=1757825406]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal1/ExclusionArea" unique_id=1757825406]
 shape = SubResource("CylinderShape3D_ejruh")
 debug_color = Color(0.9744386, 0.11106799, 0.30087712, 0.41960785)
 
-[node name="ManualToggle" type="Area3D" parent="Objects/Pedestal" unique_id=407402774 node_paths=PackedStringArray("sight_toggles")]
+[node name="ManualToggle" type="Area3D" parent="Objects/Pedestal1" unique_id=407402774 node_paths=PackedStringArray("sight_toggles")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.001779e-07, -7.3072166, 20.593668)
 collision_layer = 0
 monitorable = false
@@ -475,9 +448,15 @@ script = ExtResource("12_17ght")
 sight_toggles = [NodePath("../../SightToggleIndependent"), NodePath("../../SightToggleIndependent2"), NodePath("../../SightToggleIndependent3")]
 states = Array[bool]([false, false, false])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal/ManualToggle" unique_id=1471847243]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal1/ManualToggle" unique_id=1471847243]
 shape = SubResource("BoxShape3D_ejruh")
 debug_color = Color(0.9181702, 0.25985575, 0.311418, 0.41960785)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Objects/Pedestal1" unique_id=1850179217]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal1/StaticBody3D" unique_id=699156691]
+shape = ExtResource("10_grxkj")
 
 [node name="DecalEye1" type="Decal" parent="Objects" unique_id=1670139101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7001383e-06, 2.0046577, -38.89463)
@@ -496,7 +475,7 @@ layers = 32
 aabb = AABB(-0.55645454, -0.5235108, -0.5536112, 1.1129091, 1.0470216, 1.1072224)
 script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../Well/Requisite")
-hidden_doorframe = NodePath("../Pedestal2/Pedestal")
+hidden_doorframe = NodePath("../Pedestal2")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
 [node name="OccluderInstance3D2" type="OccluderInstance3D" parent="Objects" unique_id=1635423203]
@@ -504,26 +483,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.
 layers = 32
 occluder = SubResource("BoxOccluder3D_4lgt1")
 
-[node name="Pedestal2" type="CSGCylinder3D" parent="Objects" unique_id=942411674]
+[node name="Pedestal2" type="MeshInstance3D" parent="Objects" unique_id=25502683 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.895, 2.4580002, 0)
-radius = 0.316
-height = 0.80049324
-sides = 16
-
-[node name="Pedestal" type="MeshInstance3D" parent="Objects/Pedestal2" unique_id=25502683]
+mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
-
-[node name="Bottom" type="CSGCylinder3D" parent="Objects/Pedestal2" unique_id=1025438478]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4736557, 0)
-radius = 0.55371094
-height = 0.24435425
-sides = 16
-
-[node name="Top" type="CSGCylinder3D" parent="Objects/Pedestal2" unique_id=1187646078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4133339, 0)
-radius = 0.453125
-height = 0.1496582
-smooth_faces = false
+hide_parent = false
+collision_shape = NodePath("StaticBody3D/CollisionShape3D")
 
 [node name="Decal" type="Decal" parent="Objects/Pedestal2" unique_id=452367646]
 transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 1.5688784e-08, 0, 0.2168274)
@@ -565,6 +530,12 @@ states = Array[bool]([true, false, false])
 shape = SubResource("BoxShape3D_ejruh")
 debug_color = Color(0.9181702, 0.25985575, 0.311418, 0.41960785)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Objects/Pedestal2" unique_id=810248147]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal2/StaticBody3D" unique_id=634317785]
+shape = ExtResource("10_grxkj")
+
 [node name="DecalEye2" type="Decal" parent="Objects" unique_id=707371458]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.895, 2.0043716, 0)
 layers = 4
@@ -582,7 +553,7 @@ layers = 32
 aabb = AABB(-0.55645454, -0.5235108, -0.5536112, 1.1129091, 1.0470216, 1.1072224)
 script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../Well/Requisite")
-hidden_doorframe = NodePath("../Pedestal3/Pedestal")
+hidden_doorframe = NodePath("../Pedestal3")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
 [node name="OccluderInstance3D3" type="OccluderInstance3D" parent="Objects" unique_id=103770059]
@@ -590,26 +561,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.4
 layers = 32
 occluder = SubResource("BoxOccluder3D_ejruh")
 
-[node name="Pedestal3" type="CSGCylinder3D" parent="Objects" unique_id=829572400]
+[node name="Pedestal3" type="MeshInstance3D" parent="Objects" unique_id=749087679 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.895, 2.4580002, 0)
-radius = 0.316
-height = 0.80049324
-sides = 16
-
-[node name="Pedestal" type="MeshInstance3D" parent="Objects/Pedestal3" unique_id=749087679]
+mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
-
-[node name="Bottom" type="CSGCylinder3D" parent="Objects/Pedestal3" unique_id=590882665]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4736557, 0)
-radius = 0.55371094
-height = 0.24435425
-sides = 16
-
-[node name="Top" type="CSGCylinder3D" parent="Objects/Pedestal3" unique_id=1400997353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4133339, 0)
-radius = 0.453125
-height = 0.1496582
-smooth_faces = false
+hide_parent = false
+collision_shape = NodePath("StaticBody3D/CollisionShape3D")
 
 [node name="Decal" type="Decal" parent="Objects/Pedestal3" unique_id=1332968826]
 transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 1.5688784e-08, 0, 0.2168274)
@@ -640,7 +597,7 @@ shape = SubResource("CylinderShape3D_ejruh")
 debug_color = Color(0.9744386, 0.11106799, 0.30087712, 0.41960785)
 
 [node name="ManualToggle" type="Area3D" parent="Objects/Pedestal3" unique_id=1855273134 node_paths=PackedStringArray("sight_toggles")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.001779e-07, -7.3072166, 20.593668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.0017795e-07, -7.3072166, 20.593668)
 collision_layer = 0
 monitorable = false
 script = ExtResource("12_17ght")
@@ -650,6 +607,12 @@ states = Array[bool]([false, true, false])
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal3/ManualToggle" unique_id=55707657]
 shape = SubResource("BoxShape3D_ejruh")
 debug_color = Color(0.9181702, 0.25985575, 0.311418, 0.41960785)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Objects/Pedestal3" unique_id=224175901]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Pedestal3/StaticBody3D" unique_id=981427520]
+shape = ExtResource("10_grxkj")
 
 [node name="DecalEye3" type="Decal" parent="Objects" unique_id=1468524866]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.895, 2.0043716, 0)
@@ -665,13 +628,13 @@ cull_mask = 1048567
 [node name="Well" parent="." unique_id=775455221 instance=ExtResource("10_yg8ep")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -41.69085, 0)
 
-[node name="Well" parent="Well" index="0" unique_id=1154324505]
+[node name="Well" parent="Well" index="0" unique_id=1961867883]
 layers = 4
 
-[node name="Flat" parent="Well/Well" index="0" unique_id=1728553449]
+[node name="Flat" parent="Well/Well" index="0" unique_id=1799334309]
 layers = 4
 
-[node name="StaticBody3D" parent="Well/Well/Flat" index="0" unique_id=1600486896]
+[node name="StaticBody3D" parent="Well/Well/Flat" index="0" unique_id=1298573324]
 collision_layer = 4
 collision_mask = 0
 
@@ -686,7 +649,7 @@ upper_fade = 0.0
 lower_fade = 0.0
 cull_mask = 1048567
 
-[node name="Water" parent="Well/Well" index="1" unique_id=1167749388]
+[node name="Water" parent="Well/Well" index="1" unique_id=1972075024]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.070646934, 0)
 layers = 4
 
@@ -695,7 +658,7 @@ transform = Transform3D(0.99999964, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0
 layers = 4
 mesh = SubResource("ArrayMesh_hi1an")
 
-[node name="StaticBody3D" parent="Well/Well" index="3" unique_id=2020986908]
+[node name="StaticBody3D" parent="Well/Well" index="3" unique_id=605047390]
 collision_layer = 4
 collision_mask = 0
 
@@ -792,15 +755,15 @@ metadata/_custom_type_script = "uid://blngdvklqxsov"
 
 [connection signal="screen_exited" from="CSGCombiner3D/EntryRoom/PuzzleExitHallway2/PuzzleExitSightToggle2" to="CSGCombiner3D/EntryRoom/PuzzleExitHallway2/PuzzleExitSightToggle2" method="_on_screen_exited"]
 [connection signal="screen_exited" from="CSGCombiner3D/EntryRoom/PuzzleExitHallway3/PuzzleExitSightToggle3" to="CSGCombiner3D/EntryRoom/PuzzleExitHallway3/PuzzleExitSightToggle3" method="_on_screen_exited"]
-[connection signal="body_entered" from="Objects/Pedestal/ExclusionArea" to="Objects/Pedestal/Pedestal" method="_on_exclusion_area_body_entered"]
-[connection signal="body_exited" from="Objects/Pedestal/ExclusionArea" to="Objects/Pedestal/Pedestal" method="_on_exclusion_area_body_exited"]
-[connection signal="body_entered" from="Objects/Pedestal/ManualToggle" to="Objects/Pedestal/ManualToggle" method="_on_body_entered"]
-[connection signal="body_entered" from="Objects/Pedestal2/ExclusionArea" to="Objects/Pedestal2/Pedestal" method="_on_exclusion_area_body_entered"]
-[connection signal="body_exited" from="Objects/Pedestal2/ExclusionArea" to="Objects/Pedestal2/Pedestal" method="_on_exclusion_area_body_exited"]
+[connection signal="body_entered" from="Objects/Pedestal1/ExclusionArea" to="Objects/Pedestal1" method="_on_exclusion_area_body_entered"]
+[connection signal="body_exited" from="Objects/Pedestal1/ExclusionArea" to="Objects/Pedestal1" method="_on_exclusion_area_body_exited"]
+[connection signal="body_entered" from="Objects/Pedestal1/ManualToggle" to="Objects/Pedestal1/ManualToggle" method="_on_body_entered"]
+[connection signal="body_entered" from="Objects/Pedestal2/ExclusionArea" to="Objects/Pedestal2" method="_on_exclusion_area_body_entered"]
+[connection signal="body_exited" from="Objects/Pedestal2/ExclusionArea" to="Objects/Pedestal2" method="_on_exclusion_area_body_exited"]
 [connection signal="body_entered" from="Objects/Pedestal2/ManualToggle" to="Objects/Pedestal2/ManualToggle" method="_on_body_entered"]
 [connection signal="toggled_door" from="Objects/SightToggleIndependent3" to="Well/Well/WellTrigger" method="_on_sight_toggle_independent_3_toggled_door"]
-[connection signal="body_entered" from="Objects/Pedestal3/ExclusionArea" to="Objects/Pedestal3/Pedestal" method="_on_exclusion_area_body_entered"]
-[connection signal="body_exited" from="Objects/Pedestal3/ExclusionArea" to="Objects/Pedestal3/Pedestal" method="_on_exclusion_area_body_exited"]
+[connection signal="body_entered" from="Objects/Pedestal3/ExclusionArea" to="Objects/Pedestal3" method="_on_exclusion_area_body_entered"]
+[connection signal="body_exited" from="Objects/Pedestal3/ExclusionArea" to="Objects/Pedestal3" method="_on_exclusion_area_body_exited"]
 [connection signal="body_entered" from="Objects/Pedestal3/ManualToggle" to="Objects/Pedestal3/ManualToggle" method="_on_body_entered"]
 [connection signal="body_entered" from="Well/WaterSfx" to="Well/WaterSfx" method="_on_body_entered" unbinds=1]
 [connection signal="body_entered" from="Well/WaterSfx" to="Well/WaterSfx/SplashAudio" method="play" flags=6 unbinds=1]

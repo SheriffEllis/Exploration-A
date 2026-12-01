@@ -95,11 +95,12 @@ func _on_static_interactable_interacted(_player: CharacterBody3D) -> void:
 	#door_interactable.set_collision_layer_value(3, not is_open) # walls layer (does player collide or not)
 
 func toggle_door(is_on: bool) -> void:
-	get_parent().visible = is_on
+	#get_parent().visible = is_on
+	super(is_on)
 	is_interactable = is_on
 
 func is_door_visible() -> bool:
-	return get_parent().visible and is_interactable
+	return super() and is_interactable
 
 func apply_highlight_on() -> void:
 	super()

@@ -10,6 +10,10 @@ class_name SightToggleIndependent extends SightToggle
 func _ready() -> void:
 	super()
 	Events.flashlight_turned_off.connect(_on_flashlight_turned_off)
+	if not entangled_toggles: return
+	
+	Events.image_captured.disconnect(_on_image_captured)
+	Events.image_captured.connect(_on_image_captured, CONNECT_DEFERRED) # Deferred signal processing required for recessive entanglement logic to function
 	for entangled_toggle : SightToggle in entangled_toggles:
 		entangled_toggle.toggled_door.connect(_on_entangled_door_toggled)
 
@@ -23,7 +27,10 @@ func _on_image_captured() -> void:
 	super()
 	for entangled_toggle : SightToggle in entangled_toggles:
 		if entangled_toggle.is_on_camera:
+			# WARNING this logic breaks when recessive sight toggle runs before dominant sight toggle, deferred signal processing required
+			is_on_camera = true
 			hidden_doorframe.highlight_on()
+			hidden_doorframe.apply_highlight_on()
 
 func _on_flashlight_turned_off() -> void:
 	if is_on_screen(): # don't cycle doors that aren't being observed: could cause doors the player isn't aware of to toggle

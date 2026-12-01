@@ -71,11 +71,12 @@ stream_1/stream = ExtResource("7_n80wk")
 stream_2/stream = ExtResource("8_bj7tk")
 stream_3/stream = ExtResource("9_hck2s")
 
-[node name="Doorframe" type="MeshInstance3D" unique_id=1108006220]
+[node name="Doorframe" type="MeshInstance3D" unique_id=1108006220 node_paths=PackedStringArray("collision_shape")]
 layers = 4
 ignore_occlusion_culling = true
 mesh = SubResource("ArrayMesh_ne6fa")
 script = ExtResource("2_6pewh")
+collision_shape = NodePath("Door/StaticInteractable/CollisionShape3D")
 
 [node name="FrameOccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=461720101]
 layers = 32

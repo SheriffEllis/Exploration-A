@@ -1,5 +1,7 @@
 class_name QuantumObject extends MeshInstance3D
 
+@export var hide_parent := true ## Whether to hide parent object (such as csg hole) or self when unobserved
+@export var collision_shape : CollisionShape3D ## Collision shape to disable when not visible
 var is_occupied := false ## Used to prevent disappearing when inside a quantum object
 var is_highlighted := false
 var unshaded_material : StandardMaterial3D
@@ -10,12 +12,18 @@ func _ready() -> void:
 	Events.flashlight_turned_off.connect(_on_flashlight_turned_off)
 
 func toggle_door(is_on: bool) -> void:
-	get_parent().visible = is_on
-	#is_interactable = is_on
+	if hide_parent:
+		get_parent().visible = is_on
+	else:
+		visible = is_on
+	if collision_shape:
+		collision_shape.disabled = not is_on
 
 func is_door_visible() -> bool:
-	#return visible and is_interactable
-	return get_parent().visible
+	if hide_parent:
+		return get_parent().visible
+	else:
+		return visible
 
 func _on_exclusion_area_body_entered(_body: Node3D) -> void:
 	is_occupied = true

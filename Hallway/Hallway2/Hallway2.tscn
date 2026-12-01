@@ -125,7 +125,7 @@ size = Vector3(28, 2.265, 3)
 size = Vector3(7, 3, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_23rmv"]
-size = Vector3(7, 3, 20)
+size = Vector3(7, 13.919434, 30)
 
 [node name="Hallway2" type="Node3D" unique_id=358052469 node_paths=PackedStringArray("starting_location")]
 script = ExtResource("1_igl7m")
@@ -1062,6 +1062,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.3841858e-
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/ExitDoorway/ExitHallway/LoadLevel3" unique_id=1295165302]
+transform = Transform3D(1, 0, 4.6185278e-14, 0, 1, 0, -4.6185278e-14, 0, 1, 0, -5.459717, 0)
 shape = SubResource("BoxShape3D_23rmv")
 debug_color = Color(0.9619556, 0.19785002, 0, 0.41960785)
 
