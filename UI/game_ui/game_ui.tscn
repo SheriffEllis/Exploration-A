@@ -15,6 +15,9 @@
 [ext_resource type="Script" uid="uid://coffr207bsqyf" path="res://UI/game_ui/intro_dialogue.gd" id="11_yj7m1"]
 [ext_resource type="AudioStream" uid="uid://8a34awh0o6af" path="res://Audio/arguing.ogg" id="12_6866g"]
 [ext_resource type="FontFile" uid="uid://b13v8j1courh2" path="res://UI/game_ui/CourierPrime-Regular.ttf" id="12_dw5fj"]
+[ext_resource type="Script" uid="uid://qg3keunpl4dh" path="res://UI/game_ui/level_loading_blackout.gd" id="15_nviir"]
+[ext_resource type="Texture2D" uid="uid://cl8rl7374vw88" path="res://Materials/Textures/Decals/Spiral.png" id="16_aeyew"]
+[ext_resource type="Script" uid="uid://xinr64uaavil" path="res://UI/game_ui/loading_symbol.gd" id="17_lwfp5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j42il"]
 font = ExtResource("3_ib26x")
@@ -188,7 +191,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_j42il")
 
-[node name="Blackout" type="ColorRect" parent="." unique_id=671070588]
+[node name="ConversationFadeout" type="ColorRect" parent="." unique_id=671070588]
 process_mode = 1
 layout_mode = 1
 anchors_preset = 15
@@ -198,7 +201,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7921569)
 
-[node name="IntroDialogue" type="RichTextLabel" parent="Blackout" unique_id=1445547651]
+[node name="IntroDialogue" type="RichTextLabel" parent="ConversationFadeout" unique_id=1445547651]
 process_mode = 1
 layout_mode = 1
 anchors_preset = 7
@@ -224,11 +227,38 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("11_yj7m1")
 
-[node name="DialogueAudio" type="AudioStreamPlayer" parent="Blackout/IntroDialogue" unique_id=1147036109]
+[node name="DialogueAudio" type="AudioStreamPlayer" parent="ConversationFadeout/IntroDialogue" unique_id=1147036109]
 stream = ExtResource("12_6866g")
 max_polyphony = 2
 bus = &"Sounds"
 
-[node name="PauseMenu" parent="." unique_id=1693858818 instance=ExtResource("4_j42il")]
+[node name="LevelLoadingBlackout" type="ColorRect" parent="." unique_id=20943093]
+process_mode = 1
 visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("15_nviir")
+
+[node name="LoadingSymbol" type="TextureRect" parent="LevelLoadingBlackout" unique_id=780726767]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -128.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("16_aeyew")
+script = ExtResource("17_lwfp5")
+
+[node name="PauseMenu" parent="." unique_id=1693858818 instance=ExtResource("4_j42il")]
 layout_mode = 1

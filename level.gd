@@ -134,6 +134,8 @@ func load_new_level(sceneDir : String, old_level_node_name: String) -> void:
 	ResourceLoader.load_threaded_request(sceneDir)
 	current_loading_scene = sceneDir
 	current_node_to_delete = old_level_node_name
+	Events.started_loading_level.emit()
+	get_tree().paused = true
 
 
 func _process(_delta: float) -> void:
@@ -164,4 +166,5 @@ func _process(_delta: float) -> void:
 		else:
 			save_game(new_hallway)
 		Events.level_loaded.emit()
+		get_tree().paused = false
 		current_loading_scene = ""

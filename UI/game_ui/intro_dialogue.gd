@@ -58,7 +58,7 @@ func skip_intro_cutscene() -> void:
 
 func end_intro_cutscene() -> void:
 	$"../../HUD".visible = true
-	GameGlobals.player.process_mode = Node.PROCESS_MODE_INHERIT
+	GameGlobals.player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	var tween := create_tween()
 	tween.tween_property($"..", "color", Color(0,0,0,0), 0.5) # Fade out of black
 	await tween.finished
