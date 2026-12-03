@@ -1,5 +1,5 @@
 - Fix Level 0: Intro
-	- Put up black screen to hide loading save
+	X Put up black screen to hide loading save
 	- Add dog/cat bowl to house interior
 - Update Controls
 	X Change camera controls to be more intuitive.
@@ -8,6 +8,9 @@
 		X zoom should use the camera instead of navidson's incredible eyes
 	- Add icons for controls
 	- Update tutorial text for controls
+		- Hold LMB to viewfind, Release to take picture
+		- RMB to put camera down, deleting image
+		- X to zoom in
 - Implement keys
 	- Level 0
 	- Level 1
@@ -20,6 +23,7 @@
 	X Doors that have been captured by camera should be unshaded when flashlight is off?
 - Fix level 2: branches.
 	X Fix new higher walk speed overcoming the fall trap.
+	- Continuous portal effect?
 - Improve level 3: the well.
 	- Add stairs.
 	- Add obstacle courses.

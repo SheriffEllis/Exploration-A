@@ -8,6 +8,8 @@ var unshaded_material : StandardMaterial3D
 
 func _ready() -> void:
 	unshaded_material = get_unshaded_material()
+	apply_highlight_on() # prevents potential lag spike on first camera flash
+	
 	Events.flashlight_turned_on.connect(_on_flashlight_turned_on)
 	Events.flashlight_turned_off.connect(_on_flashlight_turned_off)
 

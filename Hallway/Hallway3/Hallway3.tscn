@@ -291,6 +291,7 @@ script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../../../Well/Requisite")
 entangled_toggles = [NodePath("../../../../Objects/SightToggleIndependent")]
 appear_probability = 0.0
+hide_probability = 0.0
 hidden_doorframe = NodePath("../PuzzleExitDoorway1/Doorframe")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
@@ -346,6 +347,7 @@ script = ExtResource("10_yv4ix")
 prerequisite = NodePath("../../../../Well/Requisite")
 entangled_toggles = [NodePath("../../../../Objects/SightToggleIndependent2")]
 appear_probability = 0.0
+hide_probability = 0.0
 hidden_doorframe = NodePath("../PuzzleExitDoorway1/Doorframe")
 metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 

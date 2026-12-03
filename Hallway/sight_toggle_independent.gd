@@ -31,6 +31,10 @@ func _on_image_captured() -> void:
 			is_on_camera = true
 			hidden_doorframe.highlight_on()
 			hidden_doorframe.apply_highlight_on()
+		if is_on_camera:
+			entangled_toggle.is_on_camera = true
+			entangled_toggle.hidden_doorframe.highlight_on()
+			entangled_toggle.hidden_doorframe.apply_highlight_on()
 
 func _on_flashlight_turned_off() -> void:
 	if is_on_screen(): # don't cycle doors that aren't being observed: could cause doors the player isn't aware of to toggle
