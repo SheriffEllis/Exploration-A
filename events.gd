@@ -16,7 +16,10 @@ signal flashlight_turned_off
 signal flicker_triggered
 signal image_captured
 signal image_deleted
+signal camera_raised
+signal camera_lowered
 signal forced_image_deletion
+signal zoomed_in
 
 #region
 signal intro_cutscene_started
@@ -31,6 +34,8 @@ signal key_collected(key_id: int)
 
 #region
 signal hint_triggered(text: String)
+signal hint_triggered_await_signal(text: String, await_signal: Signal)
+signal hint_triggered_await_input(text: String, action: String)
 signal dialogue_triggered(text: String)
 signal append_text_history(text: String)
 signal hint_queue_finished()

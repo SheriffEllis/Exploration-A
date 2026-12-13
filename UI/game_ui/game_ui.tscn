@@ -11,15 +11,23 @@
 [ext_resource type="AudioStream" uid="uid://mf47888n4w2g" path="res://Audio/typewriter4.ogg" id="7_ib26x"]
 [ext_resource type="Script" uid="uid://c8vv1btmxxlcx" path="res://UI/game_ui/dialogue_label.gd" id="8_oibdq"]
 [ext_resource type="AudioStream" uid="uid://l4f4qltl1afh" path="res://Audio/cam_roll.ogg" id="9_3n8fu"]
+[ext_resource type="Script" uid="uid://eu7q1ft2ex6s" path="res://UI/game_ui/control_prompts_1.gd" id="11_5jiyp"]
 [ext_resource type="Texture2D" uid="uid://px7gixl4ce72" path="res://Materials/Textures/MenuIcons/Camera.png" id="11_cdkv8"]
 [ext_resource type="Theme" uid="uid://cu6h7qlm3sh8y" path="res://UI/pause_theme.tres" id="11_qpee6"]
 [ext_resource type="Script" uid="uid://coffr207bsqyf" path="res://UI/game_ui/intro_dialogue.gd" id="11_yj7m1"]
-[ext_resource type="Texture2D" uid="uid://b10vjvotcuidx" path="res://Materials/Textures/MenuIcons/Mouse.png" id="12_14ech"]
 [ext_resource type="AudioStream" uid="uid://8a34awh0o6af" path="res://Audio/arguing.ogg" id="12_6866g"]
+[ext_resource type="Texture2D" uid="uid://7skye064na3m" path="res://Materials/Textures/MenuIcons/MouseButton.png" id="12_cdkv8"]
 [ext_resource type="FontFile" uid="uid://b13v8j1courh2" path="res://UI/game_ui/CourierPrime-Regular.ttf" id="12_dw5fj"]
 [ext_resource type="Texture2D" uid="uid://d4m72mhylkdch" path="res://Materials/Textures/MenuIcons/Trash.png" id="13_1c1kb"]
+[ext_resource type="Texture2D" uid="uid://bodssg0jhwgv3" path="res://Materials/Textures/MenuIcons/Flashlight.png" id="14_14ech"]
+[ext_resource type="Texture2D" uid="uid://bardg0r2i83db" path="res://Materials/Textures/MenuIcons/zoom.png" id="14_wvskj"]
+[ext_resource type="Texture2D" uid="uid://cupa26nw0q25c" path="res://Materials/Textures/MenuIcons/FButton.png" id="15_1c1kb"]
+[ext_resource type="Texture2D" uid="uid://dwloefdt5kxu6" path="res://Materials/Textures/MenuIcons/XButton.png" id="15_145ie"]
 [ext_resource type="Script" uid="uid://qg3keunpl4dh" path="res://UI/game_ui/level_loading_blackout.gd" id="15_nviir"]
+[ext_resource type="Texture2D" uid="uid://cmmfucpvy0gsm" path="res://Materials/Textures/MenuIcons/Interact.png" id="16_2t2pd"]
 [ext_resource type="Texture2D" uid="uid://cl8rl7374vw88" path="res://Materials/Textures/Decals/Spiral.png" id="16_aeyew"]
+[ext_resource type="Script" uid="uid://bk6b8ei33j7d6" path="res://UI/game_ui/control_prompts_2.gd" id="16_g4sdo"]
+[ext_resource type="Texture2D" uid="uid://c886r71aket5m" path="res://Materials/Textures/MenuIcons/EButton.png" id="17_145ie"]
 [ext_resource type="Script" uid="uid://xinr64uaavil" path="res://UI/game_ui/loading_symbol.gd" id="17_lwfp5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j42il"]
@@ -48,19 +56,6 @@ random_pitch = 1.0594631
 streams_count = 1
 stream_0/stream = ExtResource("9_3n8fu")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j42il"]
-bg_color = Color(0.262745, 0.0862745, 0.0627451, 0.870588)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.901961, 0.505882, 0.443137, 0.709804)
-border_blend = true
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
 [sub_resource type="SystemFont" id="SystemFont_nviir"]
 fallbacks = Array[Font]([ExtResource("12_dw5fj")])
 font_names = PackedStringArray("Courier New")
@@ -85,7 +80,6 @@ dialogue_label = NodePath("HUD/DialogueLabel")
 [node name="Debug" type="Node" parent="." unique_id=1811304471]
 
 [node name="HUD" type="Control" parent="." unique_id=861649319]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -180,43 +174,108 @@ stream = SubResource("AudioStreamRandomizer_ib26x")
 max_polyphony = 2
 bus = &"Sounds"
 
-[node name="BoxContainer" type="BoxContainer" parent="HUD" unique_id=1379465503]
+[node name="ControlPrompts1" type="Control" parent="HUD" unique_id=400768355 node_paths=PackedStringArray("interact_control", "flashlight_control")]
+texture_filter = 3
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -64.0
-grow_horizontal = 0
-grow_vertical = 0
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 64.0
+offset_bottom = 52.0
+script = ExtResource("11_5jiyp")
+interact_control = NodePath("InteractIcon")
+flashlight_control = NodePath("FlashlightIcon")
 
-[node name="CameraIcon" type="TextureRect" parent="HUD/BoxContainer" unique_id=551636743]
-layout_mode = 2
+[node name="InteractIcon" type="TextureRect" parent="HUD/ControlPrompts1" unique_id=227679838]
+visible = false
+layout_mode = 0
+offset_top = -15.0
+offset_right = 64.0
+offset_bottom = 49.0
+texture = ExtResource("16_2t2pd")
+
+[node name="Ebutton" type="TextureRect" parent="HUD/ControlPrompts1/InteractIcon" unique_id=157303267]
+layout_mode = 0
+offset_top = 37.0
+offset_right = 64.0
+offset_bottom = 101.0
+texture = ExtResource("17_145ie")
+
+[node name="FlashlightIcon" type="TextureRect" parent="HUD/ControlPrompts1" unique_id=165872652]
+visible = false
+layout_mode = 0
+offset_left = 59.0
+offset_top = -15.0
+offset_right = 123.0
+offset_bottom = 49.0
+texture = ExtResource("14_14ech")
+
+[node name="Fbutton" type="TextureRect" parent="HUD/ControlPrompts1/FlashlightIcon" unique_id=1245680771]
+layout_mode = 0
+offset_top = 37.0
+offset_right = 64.0
+offset_bottom = 101.0
+texture = ExtResource("15_1c1kb")
+
+[node name="ControlPrompts2" type="Control" parent="HUD" unique_id=2063089401 node_paths=PackedStringArray("mouse_prompt", "capture_prompt", "delete_prompt", "zoom_prompt")]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = 52.0
+grow_horizontal = 0
+script = ExtResource("16_g4sdo")
+mouse_prompt = NodePath("MouseIcon")
+capture_prompt = NodePath("CameraIcon")
+delete_prompt = NodePath("TrashIcon")
+zoom_prompt = NodePath("ZoomIcon")
+
+[node name="MouseIcon" type="TextureRect" parent="HUD/ControlPrompts2" unique_id=156876513]
+visible = false
+layout_mode = 0
+offset_left = -31.0
+offset_top = 20.0
+offset_right = 33.0
+offset_bottom = 84.0
+texture = ExtResource("12_cdkv8")
+
+[node name="CameraIcon" type="TextureRect" parent="HUD/ControlPrompts2" unique_id=444109558]
+visible = false
+layout_mode = 0
+offset_left = -56.0
+offset_top = -14.0
+offset_right = 8.0
+offset_bottom = 50.0
 texture = ExtResource("11_cdkv8")
 
-[node name="MouseIcon" type="TextureRect" parent="HUD/BoxContainer" unique_id=567586588]
-layout_mode = 2
-texture = ExtResource("12_14ech")
-
-[node name="TrashIcon" type="TextureRect" parent="HUD/BoxContainer" unique_id=164102222]
-layout_mode = 2
+[node name="TrashIcon" type="TextureRect" parent="HUD/ControlPrompts2" unique_id=1329642584]
+visible = false
+layout_mode = 0
+offset_left = -9.0
+offset_top = -14.0
+offset_right = 55.0
+offset_bottom = 50.0
 texture = ExtResource("13_1c1kb")
 
-[node name="Panel" type="Panel" parent="." unique_id=480126058]
+[node name="ZoomIcon" type="TextureRect" parent="HUD/ControlPrompts2" unique_id=196957672]
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 327.0
-offset_top = 170.0
-offset_right = -327.0
-offset_bottom = -170.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_j42il")
+layout_mode = 0
+offset_left = -116.0
+offset_top = -15.0
+offset_right = -52.0
+offset_bottom = 49.0
+texture = ExtResource("14_wvskj")
+
+[node name="Xbutton" type="TextureRect" parent="HUD/ControlPrompts2/ZoomIcon" unique_id=686920253]
+layout_mode = 0
+offset_top = 37.0
+offset_right = 64.0
+offset_bottom = 101.0
+texture = ExtResource("15_145ie")
 
 [node name="ConversationFadeout" type="ColorRect" parent="." unique_id=671070588]
 process_mode = 1

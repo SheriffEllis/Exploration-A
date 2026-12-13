@@ -3,6 +3,7 @@ extends MeshInstance3D
 @export var cam: Camera3D
 @export var screen: MeshInstance3D
 @export var viewport: SubViewport
+@export var animation_player: AnimationPlayer
 @onready var default_fov := cam.fov
 var zoom_tween : Tween
 
@@ -18,6 +19,12 @@ var is_up := true :
 	set(new_val): 
 		var tween = create_tween().set_trans(Tween.TRANS_CUBIC)
 		var new_pos := cam_up.position if new_val else cam_down.position
+		if new_val and not is_up:
+			animation_player.play("Open")
+			Events.camera_raised.emit()
+		if not new_val and is_up:
+			animation_player.play("Close")
+			Events.camera_lowered.emit()
 		tween.tween_property(self, "position", new_pos, 1.0)
 		is_up = new_val
 
@@ -67,6 +74,7 @@ func _input(event: InputEvent) -> void:
 	if not visible: return
 	if event.is_action_pressed("zoom"):
 		start_viewfinding()
+		Events.zoomed_in.emit()
 		zoom_tween = create_tween().set_trans(Tween.TRANS_CUBIC)
 		zoom_tween.tween_property(cam, "fov", default_fov*0.1, 1.0)
 	elif event.is_action_pressed("capture_image"):

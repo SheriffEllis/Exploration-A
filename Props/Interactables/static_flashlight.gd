@@ -5,7 +5,7 @@ func _ready() -> void:
 
 func _on_static_interactable_interacted(_player: CharacterBody3D) -> void:
 	Events.flashlight_collected.emit()
-	Events.hint_triggered.emit("[Press F to toggle flashlight]")
+	Events.hint_triggered_await_input.emit("[Press F to toggle flashlight]", "flashlight")
 	visible = false
 	$StaticInteractable.toggle(false)
 	$PickupAudio.play()

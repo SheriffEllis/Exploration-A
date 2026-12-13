@@ -40,6 +40,59 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_1krkl")
 
+[sub_resource type="Animation" id="Animation_qxps1"]
+resource_name = "Close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-9.806521e-11, -1.6667894, 0.055850532), Vector3(-1.5618868e-09, 0.09517286, 0.055850532)]
+}
+
+[sub_resource type="Animation" id="Animation_s2lky"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.1435478, 0.032352034),
+"update": 0,
+"values": [Vector3(-1.5618868e-09, 0.09517286, 0.055850532), Vector3(-9.806521e-11, -1.6667894, 0.055850532)]
+}
+
+[sub_resource type="Animation" id="Animation_25tgl"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-9.806521e-11, -1.6667894, 0.055850532)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d8va3"]
+_data = {
+&"Close": SubResource("Animation_qxps1"),
+&"Open": SubResource("Animation_s2lky"),
+&"RESET": SubResource("Animation_25tgl")
+}
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_4stmc"]
 viewport_path = NodePath("Viewscreen/SubViewport")
 
@@ -111,7 +164,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_3rlcq")
 
-[node name="Camcorder" type="MeshInstance3D" unique_id=851829497 node_paths=PackedStringArray("cam", "screen", "viewport", "texture_rect_pause_play", "sound_pause", "sound_play")]
+[node name="Camcorder" type="MeshInstance3D" unique_id=851829497 node_paths=PackedStringArray("cam", "screen", "viewport", "animation_player", "texture_rect_pause_play", "sound_pause", "sound_play")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 layers = 8
 cast_shadow = 0
@@ -120,6 +173,7 @@ script = ExtResource("2_7ghm1")
 cam = NodePath("Viewscreen/SubViewport/Camera3D")
 screen = NodePath("Viewscreen")
 viewport = NodePath("Viewscreen/SubViewport")
+animation_player = NodePath("AnimationPlayer")
 texture_rect_pause_play = NodePath("Viewscreen/SubViewport/PausePlay")
 sound_pause = NodePath("PauseAudio")
 sound_play = NodePath("PlayAudio")
@@ -128,8 +182,12 @@ sound_play = NodePath("PlayAudio")
 transform = Transform3D(-0.9999999, 0, -8.742277e-08, 0, 0.9999999, 0, 8.742277e-08, 0, -0.9999999, 0.13313529, 0.024392994, -0.11592542)
 remote_path = NodePath("../Viewscreen/SubViewport/Camera3D")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1059910396]
+root_node = NodePath("../Viewscreen")
+libraries/ = SubResource("AnimationLibrary_d8va3")
+
 [node name="Viewscreen" type="MeshInstance3D" parent="." unique_id=442341540]
-transform = Transform3D(-0.09569629, 0.0053502526, -0.9953963, 0.055821504, 0.99844074, 0, 0.9938442, -0.05556451, -0.09584573, 0.08621051, -0.021610392, 0.032459207)
+transform = Transform3D(-0.09569626, 0.0053502517, -0.9953963, 0.055821493, 0.99844056, 9.806522e-11, 0.993844, -0.055564497, -0.095845744, 0.08621051, -0.021610392, 0.032459207)
 layers = 8
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_l3wcm")

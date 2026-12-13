@@ -107,7 +107,8 @@ func intro_tutorial() -> void:
 	Events.dialogue_triggered.emit("There's no chance in hell I'm getting any sleep like this.")
 	Events.dialogue_triggered.emit("Call me impetuous or just curious,")
 	Events.dialogue_triggered.emit("But a little look around that hallway isn't going to hurt.")
-	Events.hint_triggered.emit("[Press X to Look Closely]")
+	#Events.hint_triggered.emit("[Press X to Look Closely]")
+	#Events.hint_triggered_await_input.emit("[Press ESC to Pause and reread hints]", "ui_cancel")
 	Events.hint_triggered.emit("[Press ESC to Pause and reread hints]")
 	await Events.all_text_queues_finished
 	
@@ -116,7 +117,7 @@ func intro_tutorial() -> void:
 		Events.dialogue_triggered.emit("I should gather my equipment from the table before I go in.")
 		await get_tree().create_timer(4, false).timeout
 		if not interact_pressed:
-			Events.hint_triggered.emit("[Press E to Interact]")
+			Events.hint_triggered_await_input.emit("[Press E to Interact]", "interact")
 			Events.interaction_prompted.emit()
 
 

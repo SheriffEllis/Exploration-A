@@ -3,17 +3,53 @@ class_name HintLabel extends Label
 @onready var sound_type : AudioStreamPlayer = $TypewriterAudio
 const CHAR_DELAY := 0.001
 const CHAR_DELAY_VARIANCE := 0.1
-var text_queue : Array[String] = []
+var text_queue : Array[Message] = []
 var is_outputting := false
 var queue_cancel := false
+var current_message : Message
+
+class Message:
+	var text : String
+	var is_awaiting_event := false
+	var awaited_action_name := ""
+	signal trigger_satisfied
+	
+	func _init(text_: String = "", awaited_event = null) -> void:
+		self.text = text_
+		if awaited_event is Signal:
+			awaited_event.connect(_on_awaited_signal_triggered)
+			is_awaiting_event = true
+		elif awaited_event is String and awaited_event: # not empty
+			self.awaited_action_name = awaited_event
+			is_awaiting_event = true
+	
+	func check_awaited_input(event: InputEvent) -> bool:
+		if awaited_action_name == "": return false
+		if event.is_action_pressed(awaited_action_name):
+			trigger_satisfied.emit()
+			return true
+		return false
+	
+	func attach_timer(timer: SceneTreeTimer) -> void:
+		timer.timeout.connect(_on_awaited_signal_triggered) # Time to read before fading
+	
+	func _on_awaited_signal_triggered(..._args: Array) -> void:
+		trigger_satisfied.emit()
+
 
 func _ready() -> void:
 	Events.hint_triggered.connect(_on_hint_triggered)
+	Events.hint_triggered_await_signal.connect(_on_hint_triggered_await)
+	Events.hint_triggered_await_input.connect(_on_hint_triggered_await)
 	Events.hint_queue_cancelled.connect(_on_hint_queue_cancelled)
 
 
-func _on_hint_triggered(input_text: String) -> void: # FIXME triggered concurrently if dialogue is happening
-	text_queue.append(input_text)
+func _on_hint_triggered(input_text: String) -> void:
+	_on_hint_triggered_await(input_text, null)
+
+
+func _on_hint_triggered_await(input_text: String, await_event) -> void:
+	text_queue.append(Message.new(input_text, await_event))
 	if is_outputting: return
 	is_outputting = true
 	while not text_queue.is_empty():
@@ -32,10 +68,15 @@ func _on_hint_queue_cancelled() -> void:
 	text_queue = []
 	if is_outputting:
 		queue_cancel = true
-	
+	if current_message:
+		current_message.trigger_satisfied.emit()
 
+func _input(event: InputEvent) -> void:
+	if current_message:
+		current_message.check_awaited_input(event)
 
-func display_text(input_text: String) -> void:
+func display_text(input_message: Message) -> void:
+	var input_text := input_message.text
 	var output_text := ""
 	var sound_count := 0
 	for character : String in input_text:
@@ -54,7 +95,13 @@ func display_text(input_text: String) -> void:
 			sound_type.play()
 			sound_count = 0
 		await get_tree().create_timer(CHAR_DELAY + randf()*CHAR_DELAY_VARIANCE*get_mouthfull_factor(), false).timeout # Time between letters
-	await get_tree().create_timer(4.0 *get_mouthfull_factor(), false).timeout # Time to read before fading
+	
+	current_message = input_message
+	if not current_message.is_awaiting_event:
+		current_message.attach_timer(get_tree().create_timer(4.0 *get_mouthfull_factor(), false)) 
+	await current_message.trigger_satisfied
+	current_message = null
+
 	if queue_cancel:
 		text = ""
 		queue_cancel = false

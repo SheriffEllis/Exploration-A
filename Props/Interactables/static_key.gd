@@ -20,7 +20,7 @@ func _on_item_collected() -> void:
 		await get_tree().create_timer(3).timeout
 		if not visible: return
 		light.visible = true
-		Events.hint_triggered.emit("[Collect the Key from the Foyer]")
+		Events.hint_triggered_await_signal.emit("[Collect the Key from the Foyer]", Events.key_collected)
 		$GlowHandler.start_glowing()
 
 func _on_static_interactable_interacted(_player: CharacterBody3D) -> void:

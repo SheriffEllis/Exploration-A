@@ -1,16 +1,17 @@
 - Fix Level 0: Intro
 	X Put up black screen to hide loading save
 	- Add dog/cat bowl to house interior
-- Update Controls
+X Update Controls
 	X Change camera controls to be more intuitive.
 		X camera should always be visible when an image has been captured
 		X hold LMB to viewfind then release to capture image. RMB to delete image and put camera down.
 		X zoom should use the camera instead of navidson's incredible eyes
-	- Add icons for controls
-	- Update tutorial text for controls
-		- Hold LMB to viewfind, Release to take picture
-		- RMB to put camera down, deleting image
-		- X to zoom in
+	X Add icons for controls
+	X Await player input before progressing tutorial text
+	X Update tutorial text for controls
+		X Hold LMB to viewfind, Release to take picture
+		X RMB to put camera down, deleting image
+		X X to zoom in
 - Implement keys
 	- Level 0
 	- Level 1
