@@ -62,7 +62,5 @@ process_mode = 1
 [node name="Hallway0" parent="." unique_id=84698099 instance=ExtResource("7_n6hdu")]
 process_mode = 1
 
-[node name="Node3D" type="Node3D" parent="." unique_id=585336962]
-
 [connection signal="body_entered" from="Room/Area3DRoom" to="AmbienceManager" method="_on_area_3d_room_body_entered"]
 [connection signal="body_exited" from="Room/Area3DRoom" to="AmbienceManager" method="_on_area_3d_room_body_exited"]

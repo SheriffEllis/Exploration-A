@@ -1,6 +1,10 @@
 - Fix Level 0: Intro
 	X Put up black screen to hide loading save
 	- Add dog/cat bowl to house interior
+	- Karen's raincoat
+	- Bookshelves should have open sides for books to fall out of
+	- Upstairs floor should have a railing
+	- Let player walk upstairs?
 X Update Controls
 	X Change camera controls to be more intuitive.
 		X camera should always be visible when an image has been captured
@@ -12,15 +16,17 @@ X Update Controls
 		X Hold LMB to viewfind, Release to take picture
 		X RMB to put camera down, deleting image
 		X X to zoom in
+	X Control hints should send a signal that triggers control prompts to synchronise their display
 - Implement keys
 	- Level 0
 	- Level 1
 	- Level 2
 	- Level 3
 	- Level 4
-- Fix level 1: Learning the basics
-	- Implement a state machine for that one camera tutorial
-	- Generic symbol that looks less like a key? numerals? (and repurpose old one for actual keys)
+- Fix level 0-part2: Learning the basics
+	- Unify Tutorial3 parts 1 and 2 scripts into one state machine script with signal inputs
+	- Create a door indent decal that more clearly denotes the absence of a door with a given ID (should always have opposite visibility to associated door)
+	X Generic symbol that looks less like a key? numerals? (and repurpose old one for actual keys)
 	X Doors that have been captured by camera should be unshaded when flashlight is off?
 - Fix level 2: branches.
 	X Fix new higher walk speed overcoming the fall trap.

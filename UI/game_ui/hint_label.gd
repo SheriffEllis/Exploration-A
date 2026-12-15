@@ -12,44 +12,52 @@ class Message:
 	var text : String
 	var is_awaiting_event := false
 	var awaited_action_name := ""
+	var will_display_prompt := false
 	signal trigger_satisfied
+	var triggered := false
 	
-	func _init(text_: String = "", awaited_event = null) -> void:
+	func _init(text_: String = "", awaited_event = null, display_prompt := false) -> void:
 		self.text = text_
 		if awaited_event is Signal:
-			awaited_event.connect(_on_awaited_signal_triggered)
+			awaited_event.connect(_on_awaited_event_triggered)
 			is_awaiting_event = true
 		elif awaited_event is String and awaited_event: # not empty
 			self.awaited_action_name = awaited_event
 			is_awaiting_event = true
+			will_display_prompt = display_prompt
 	
 	func check_awaited_input(event: InputEvent) -> bool:
 		if awaited_action_name == "": return false
 		if event.is_action_pressed(awaited_action_name):
-			trigger_satisfied.emit()
+			#trigger_satisfied.emit()
+			_on_awaited_event_triggered()
 			return true
 		return false
 	
 	func attach_timer(timer: SceneTreeTimer) -> void:
-		timer.timeout.connect(_on_awaited_signal_triggered) # Time to read before fading
+		timer.timeout.connect(_on_awaited_event_triggered) # Time to read before fading
 	
-	func _on_awaited_signal_triggered(..._args: Array) -> void:
+	func _on_awaited_event_triggered(..._args: Array) -> void:
 		trigger_satisfied.emit()
+		triggered = true
 
 
 func _ready() -> void:
 	Events.hint_triggered.connect(_on_hint_triggered)
 	Events.hint_triggered_await_signal.connect(_on_hint_triggered_await)
 	Events.hint_triggered_await_input.connect(_on_hint_triggered_await)
+	Events.hint_triggered_await_input_with_prompt.connect(_on_hint_triggered_await_input_with_prompt)
 	Events.hint_queue_cancelled.connect(_on_hint_queue_cancelled)
 
 
 func _on_hint_triggered(input_text: String) -> void:
 	_on_hint_triggered_await(input_text, null)
 
+func _on_hint_triggered_await_input_with_prompt(input_text: String, await_event) -> void:
+	_on_hint_triggered_await(input_text, await_event, true)
 
-func _on_hint_triggered_await(input_text: String, await_event) -> void:
-	text_queue.append(Message.new(input_text, await_event))
+func _on_hint_triggered_await(input_text: String, await_event, display_prompt := false) -> void:
+	text_queue.append(Message.new(input_text, await_event, display_prompt))
 	if is_outputting: return
 	is_outputting = true
 	while not text_queue.is_empty():
@@ -62,7 +70,6 @@ func _on_hint_triggered_await(input_text: String, await_event) -> void:
 	is_outputting = false
 	queue_cancel = false
 	Events.hint_queue_finished.emit()
-
 
 func _on_hint_queue_cancelled() -> void:
 	text_queue = []
@@ -77,8 +84,12 @@ func _input(event: InputEvent) -> void:
 
 func display_text(input_message: Message) -> void:
 	var input_text := input_message.text
+	current_message = input_message
+	if current_message.will_display_prompt:
+		Events.input_prompted.emit(current_message.awaited_action_name)
 	var output_text := ""
 	var sound_count := 0
+	
 	for character : String in input_text:
 		if not visible:
 			await Events.dialogue_queue_finished # Interrupted by dialogue
@@ -86,6 +97,8 @@ func display_text(input_message: Message) -> void:
 			text = ""
 			queue_cancel = false
 			return
+		if current_message.triggered:
+			break
 		
 		output_text = output_text + character
 		text = output_text
@@ -96,10 +109,10 @@ func display_text(input_message: Message) -> void:
 			sound_count = 0
 		await get_tree().create_timer(CHAR_DELAY + randf()*CHAR_DELAY_VARIANCE*get_mouthfull_factor(), false).timeout # Time between letters
 	
-	current_message = input_message
 	if not current_message.is_awaiting_event:
 		current_message.attach_timer(get_tree().create_timer(4.0 *get_mouthfull_factor(), false)) 
-	await current_message.trigger_satisfied
+	if not current_message.triggered:
+		await current_message.trigger_satisfied
 	current_message = null
 
 	if queue_cancel:

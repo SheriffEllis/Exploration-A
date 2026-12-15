@@ -552,7 +552,7 @@ metadata/_custom_type_script = "uid://ce324142fvilf"
 transform = Transform3D(0.6847379, 0, 0.7287894, 0, 1, 0, -0.7287894, 0, 0.6847379, 11.078173, -3.8805923, -10.731668)
 monitorable = false
 script = ExtResource("3_t1cju")
-hint_text_queue = Array[String](["[Press X to Look Closely]"])
+hint_text_queue = Array[String](["[Press X to Zoom In]"])
 metadata/_custom_type_script = "uid://b4y7xjthpmsm5"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/PuzzleRoom2/ZoomReminder" unique_id=1046549938]

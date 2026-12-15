@@ -264,6 +264,7 @@ func handle_interaction() -> void:
 			#if object_in_range.get_parent() is TouchScreen:
 				#object = object_in_range.get_parent()
 			#else:
+			Events.interacted.emit()
 			object = object_in_range
 
 			if object is Prop:

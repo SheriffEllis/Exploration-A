@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://caecgls1hdxdt"]
+
+[ext_resource type="Script" uid="uid://cid1fd0tllob3" path="res://Hallway/hallway_level.gd" id="1_np4wk"]
+[ext_resource type="Material" uid="uid://b6akvpo2j3p0o" path="res://Materials/Hallway/Ash.tres" id="2_sb7hu"]
+[ext_resource type="Script" uid="uid://7w2y4qnnvvao" path="res://Hallway/cancel_text.gd" id="3_2okve"]
+[ext_resource type="Script" uid="uid://bhljyfdcv7r0o" path="res://Hallway/sight_toggle_independent.gd" id="4_asbq1"]
+[ext_resource type="PackedScene" uid="uid://bds6av1fgprh6" path="res://Props/Interactables/door.tscn" id="5_36nib"]
+[ext_resource type="Script" uid="uid://k7gp3nudnpi7" path="res://Hallway/Hallway0/Force_Image_Deletion.gd" id="6_4hndk"]
+[ext_resource type="Script" uid="uid://bisimrq06joy2" path="res://Hallway/requisite.gd" id="7_2eur6"]
+[ext_resource type="Texture2D" uid="uid://d1rqfyq0k0tn4" path="res://Materials/Textures/Decals/Camera.png" id="8_ghyun"]
+[ext_resource type="Texture2D" uid="uid://bc4l3un4tshf1" path="res://Materials/Textures/Decals/ArbitrarySymbol2.png" id="9_nyipf"]
+[ext_resource type="Script" uid="uid://shuv4g7yiess" path="res://Hallway/Hallway0/Tutorial3Part2.gd" id="10_7mi2o"]
+[ext_resource type="Script" uid="uid://x2whk0b5i1hv" path="res://Hallway/Hallway0/Tutorial3.gd" id="11_3c452"]
+[ext_resource type="Script" uid="uid://mgctuhvrl4y3" path="res://Hallway/manual_door_setter.gd" id="12_4mdm3"]
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_6pu3i"]
+size = Vector3(1.628, 17, 9.615)
+
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_s33v3"]
+size = Vector3(1.628, 17, 9.615)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_imkel"]
+size = Vector3(1, 3.395, 2.72)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cxddn"]
+size = Vector3(1.683, 3.1, 1.081)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rd0fw"]
+size = Vector3(7.2265015, 3.455, 4.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggyd3"]
+size = Vector3(3.685, 10.66, 10.88)
+
+[node name="HallwayLevel" type="Node3D" unique_id=501926336 node_paths=PackedStringArray("starting_location")]
+script = ExtResource("1_np4wk")
+starting_location = NodePath("Marker3D")
+override_rotation = true
+level_index = -2
+metadata/_custom_type_script = "uid://cid1fd0tllob3"
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1821398610]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -8.847601, -1.1920929e-07, 49.893158)
+
+[node name="Node3D" type="CSGCombiner3D" parent="." unique_id=142061554]
+layers = 4
+material_override = ExtResource("2_sb7hu")
+use_collision = true
+collision_layer = 4
+
+[node name="MainShell" type="CSGBox3D" parent="Node3D" unique_id=1774724736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.403927, 8.0293255, 44.5581)
+size = Vector3(157.07323, 21.124428, 69.23497)
+
+[node name="Tutorial3Room" type="CSGBox3D" parent="Node3D" unique_id=1357626110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.808158, 4.356425, 46.1821)
+layers = 32
+operation = 2
+size = Vector3(21.260315, 8.708849, 9.615234)
+
+[node name="Tutorial3Ceiling" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=807278524]
+transform = Transform3D(0.9736944, 0.22785807, 0, -0.22785807, 0.9736944, 0, 0, 0, 1, 0.19702911, 4.2486444, 0)
+operation = 2
+size = Vector3(25, 5.183502, 11)
+
+[node name="Tutorial3Wall" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=657334053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7074566, 1.0482721, 2.4821777)
+operation = 2
+size = Vector3(1.6283569, 10.805393, 9.615234)
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Node3D/Tutorial3Room/Tutorial3Wall" unique_id=635942538]
+layers = 32
+occluder = SubResource("BoxOccluder3D_6pu3i")
+
+[node name="Tutorial3Wall2" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=407907738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6904526, 1.0820856, -2.529541)
+operation = 2
+size = Vector3(1.6283569, 10.87302, 9.615234)
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Node3D/Tutorial3Room/Tutorial3Wall2" unique_id=1527961316]
+layers = 32
+occluder = SubResource("BoxOccluder3D_s33v3")
+
+[node name="Tutorial3Hallway" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=1156784193]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.465111, -3.104425, 3.7110596)
+size = Vector3(3.4115868, 2.5, 1.5)
+
+[node name="CancelText" type="Area3D" parent="Node3D/Tutorial3Room/Tutorial3Hallway" unique_id=22102148]
+collision_layer = 0
+monitorable = false
+script = ExtResource("3_2okve")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tutorial3Room/Tutorial3Hallway/CancelText" unique_id=632843505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7393975, 0, 0)
+shape = SubResource("BoxShape3D_imkel")
+debug_color = Color(0.42316735, 0.6022231, 0.109364055, 0.41960785)
+
+[node name="Tutorial3DoorywaySightToggleIndependent" type="VisibleOnScreenNotifier3D" parent="Node3D/Tutorial3Room" unique_id=269184092 node_paths=PackedStringArray("prerequisite", "hidden_doorframe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.650111, -3.3264248, 3.7109032)
+layers = 32
+aabb = AABB(-0.54849166, -1.0710948, -0.24920124, 1.0969833, 2.158791, 0.89684)
+script = ExtResource("4_asbq1")
+prerequisite = NodePath("../RequisiteTutorial3")
+hidden_doorframe = NodePath("../Tutorial3Doorway/Doorframe")
+metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
+
+[node name="Tutorial3Doorway" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=1332004899]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.650111, -3.3264248, 3.7109032)
+layers = 4
+size = Vector3(0.955, 2.055, 0.55856323)
+
+[node name="Doorframe" parent="Node3D/Tutorial3Room/Tutorial3Doorway" unique_id=740835107 instance=ExtResource("5_36nib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.011, -0.122)
+eye_type = 1
+entangle_type = 5
+
+[node name="EnableTutorial3" type="Area3D" parent="Node3D/Tutorial3Room/Tutorial3Doorway" unique_id=258513927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8388591)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" unique_id=130119504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5894141)
+shape = SubResource("BoxShape3D_cxddn")
+
+[node name="ForceImageDeletion" type="Node" parent="Node3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" unique_id=804099336]
+script = ExtResource("6_4hndk")
+
+[node name="RequisiteTutorial3" type="Node3D" parent="Node3D/Tutorial3Room" unique_id=2143294005]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.465111, -3.104425, 3.7110596)
+visible = false
+script = ExtResource("7_2eur6")
+metadata/_custom_type_script = "uid://bisimrq06joy2"
+
+[node name="CamDecal" type="Decal" parent="Node3D/Tutorial3Room" unique_id=667520524]
+transform = Transform3D(1.9106855e-15, 1, -4.371139e-08, 4.371139e-08, -4.371139e-08, -1, -1, 0, -4.371139e-08, -10.650111, -1.9394941, 3.7109032)
+size = Vector3(1, 0.08, 1)
+texture_albedo = ExtResource("8_ghyun")
+modulate = Color(0.9019608, 0.9019608, 0.84313726, 1)
+albedo_mix = 0.15
+
+[node name="PictureReminderRequirement" type="VisibleOnScreenNotifier3D" parent="Node3D/Tutorial3Room/CamDecal" unique_id=650746473]
+layers = 32
+aabb = AABB(-0.19215941, -0.06870848, -0.17867552, 0.38431883, 0.13741696, 0.3348901)
+
+[node name="Arb2Decal" type="Decal" parent="Node3D/Tutorial3Room" unique_id=1491945817]
+transform = Transform3D(-8.742278e-08, -1, 4.3711385e-08, 4.371139e-08, -4.371139e-08, -1, 1, -8.742278e-08, 4.3711392e-08, 10.617305, -1.8447397, -3.4531784)
+size = Vector3(1, 0.08, 1)
+texture_albedo = ExtResource("9_nyipf")
+modulate = Color(0.9019608, 0.9019608, 0.84313726, 1)
+albedo_mix = 0.15
+
+[node name="EntangleReminderRequirement" type="VisibleOnScreenNotifier3D" parent="Node3D/Tutorial3Room/Arb2Decal" unique_id=1518992336 node_paths=PackedStringArray("prerequisite", "entangled_door")]
+layers = 32
+aabb = AABB(-0.19215941, -0.11653881, -0.16637759, 0.38431883, 0.23307762, 0.42455205)
+script = ExtResource("10_7mi2o")
+prerequisite = NodePath("../../RequisiteTutorial3")
+entangled_door = NodePath("../../Tutorial3DoorywaySightToggleIndependent")
+
+[node name="PictureReminder" type="Area3D" parent="Node3D/Tutorial3Room" unique_id=1960966623 node_paths=PackedStringArray("part_2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.526756, -2.817841, 2.403633)
+collision_layer = 0
+monitorable = false
+script = ExtResource("11_3c452")
+part_2 = NodePath("../Arb2Decal/EntangleReminderRequirement")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tutorial3Room/PictureReminder" unique_id=1393816425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0649719, 0, 0)
+shape = SubResource("BoxShape3D_rd0fw")
+debug_color = Color(0.85, 0.64345, 0.1615, 0.41960785)
+
+[node name="ManualDoorSetter" type="Area3D" parent="Node3D/Tutorial3Room" unique_id=2114175923 node_paths=PackedStringArray("sight_toggles")]
+collision_layer = 0
+monitorable = false
+script = ExtResource("12_4mdm3")
+sight_toggles = [NodePath("../Tutorial3DoorywaySightToggleIndependent")]
+states = Array[bool]([false])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Tutorial3Room/ManualDoorSetter" unique_id=721602031]
+shape = SubResource("BoxShape3D_ggyd3")
+
+[node name="Tutorial3Dooryway2SightToggleIndependent" type="VisibleOnScreenNotifier3D" parent="Node3D/Tutorial3Room" unique_id=42621510 node_paths=PackedStringArray("prerequisite", "entangled_toggles", "hidden_doorframe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.719793, -3.3264246, -3.4483528)
+layers = 32
+aabb = AABB(-0.54849166, -1.0710948, -0.24920124, 1.0969833, 2.158791, 0.89684)
+script = ExtResource("4_asbq1")
+prerequisite = NodePath("../RequisiteTutorial3")
+entangled_toggles = [NodePath("../Tutorial3DoorywaySightToggleIndependent")]
+appear_probability = 0.0
+hide_probability = 0.0
+hidden_doorframe = NodePath("../Tutorial3Doorway2/Doorframe")
+metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
+
+[node name="Tutorial3Doorway2" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=1570831400]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.719793, -3.3264246, -3.4483528)
+visible = false
+layers = 4
+size = Vector3(0.955, 2.055, 0.55856323)
+
+[node name="Doorframe" parent="Node3D/Tutorial3Room/Tutorial3Doorway2" unique_id=1242900590 instance=ExtResource("5_36nib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.011, -0.122)
+is_interactable = false
+eye_type = 3
+entangle_type = 5
+
+[connection signal="screen_exited" from="Node3D/Tutorial3Room/Tutorial3DoorywaySightToggleIndependent" to="Node3D/Tutorial3Room/Tutorial3DoorywaySightToggleIndependent" method="_on_screen_exited"]
+[connection signal="body_entered" from="Node3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" to="Node3D/Tutorial3Room/RequisiteTutorial3" method="_on_body_entered"]
+[connection signal="body_entered" from="Node3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" to="Node3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3/ForceImageDeletion" method="trigger" flags=6 unbinds=1]
+[connection signal="visibility_changed" from="Node3D/Tutorial3Room/RequisiteTutorial3" to="Node3D/Tutorial3Room/PictureReminder" method="_on_requisite_tutorial_3_visibility_changed"]
+[connection signal="screen_entered" from="Node3D/Tutorial3Room/CamDecal/PictureReminderRequirement" to="Node3D/Tutorial3Room/PictureReminder" method="_on_picture_reminder_requirement_screen_entered"]
+[connection signal="screen_exited" from="Node3D/Tutorial3Room/CamDecal/PictureReminderRequirement" to="Node3D/Tutorial3Room/PictureReminder" method="_on_picture_reminder_requirement_screen_exited"]
+[connection signal="screen_entered" from="Node3D/Tutorial3Room/Arb2Decal/EntangleReminderRequirement" to="Node3D/Tutorial3Room/Arb2Decal/EntangleReminderRequirement" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Node3D/Tutorial3Room/Arb2Decal/EntangleReminderRequirement" to="Node3D/Tutorial3Room/Arb2Decal/EntangleReminderRequirement" method="_on_screen_exited"]
+[connection signal="body_entered" from="Node3D/Tutorial3Room/PictureReminder" to="Node3D/Tutorial3Room/PictureReminder" method="_on_body_entered"]
+[connection signal="body_exited" from="Node3D/Tutorial3Room/PictureReminder" to="Node3D/Tutorial3Room/PictureReminder" method="_on_body_exited"]
+[connection signal="screen_exited" from="Node3D/Tutorial3Room/Tutorial3Dooryway2SightToggleIndependent" to="Node3D/Tutorial3Room/Tutorial3Dooryway2SightToggleIndependent" method="_on_screen_exited"]

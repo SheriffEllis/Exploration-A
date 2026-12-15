@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://d17j1ym27qmk2" path="res://Hallway/sight_toggle.gd" id="11_kewxs"]
 [ext_resource type="Script" uid="uid://ddyeatlvbd4bp" path="res://Hallway/Hallway0/remove_house.gd" id="13_j1cvd"]
 [ext_resource type="Script" uid="uid://7w2y4qnnvvao" path="res://Hallway/cancel_text.gd" id="14_30mew"]
+[ext_resource type="Script" uid="uid://bskgenymdh1t1" path="res://Hallway/prompt_trigger.gd" id="14_majjm"]
 [ext_resource type="Script" uid="uid://x2whk0b5i1hv" path="res://Hallway/Hallway0/Tutorial3.gd" id="15_5rp76"]
 [ext_resource type="Script" uid="uid://shuv4g7yiess" path="res://Hallway/Hallway0/Tutorial3Part2.gd" id="16_ttb6f"]
 [ext_resource type="Script" uid="uid://k7gp3nudnpi7" path="res://Hallway/Hallway0/Force_Image_Deletion.gd" id="17_4eyrf"]
@@ -112,16 +113,16 @@ size = Vector3(7.2265015, 3.455, 4.25)
 size = Vector3(3.685, 10.66, 10.88)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yhgwi"]
-size = Vector3(195.55586, 27.67, 160)
+size = Vector3(195.55586, 78.28839, 160)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j1cvd"]
-size = Vector3(195, 33, 1)
+size = Vector3(195, 68.336426, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8nyl"]
 size = Vector3(2.972, 10.616, 90)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3tqic"]
-size = Vector3(84.32007, 5, 23.574913)
+size = Vector3(84.32007, 5, 24.713797)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vio6c"]
 size = Vector3(1.858, 3.5507474, 45.238)
@@ -223,6 +224,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.394892)
 collision_layer = 0
 monitorable = false
 script = ExtResource("6_x7opp")
+cancel_prompts = true
 metadata/_custom_type_script = "uid://7w2y4qnnvvao"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/EntryHallway/CancelText" unique_id=1093530908]
@@ -408,13 +410,15 @@ metadata/_custom_type_script = "uid://c4tfa2l86vbyt"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/Tutorial2Room/FlickerEnableTutorial2" unique_id=1110109534]
 shape = SubResource("BoxShape3D_cx0dv")
 
-[node name="MovementComment" type="Area3D" parent="MainCSGCombiner3D/Tutorial2Room" unique_id=1443103646]
+[node name="MovementComment" type="Area3D" parent="MainCSGCombiner3D/Tutorial2Room" unique_id=1826006105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8306026, -1.4519042, -2.3694534)
 collision_layer = 0
 monitorable = false
-script = ExtResource("10_kewxs")
+script = ExtResource("14_majjm")
+hint_prompt_queue = Array[String](["flashlight"])
 dialogue_text_queue = Array[String](["It moved."])
 hint_text_queue = Array[String](["[Flashlight can be Toggled with F]"])
+metadata/_custom_type_script = "uid://bskgenymdh1t1"
 
 [node name="Delay" type="Timer" parent="MainCSGCombiner3D/Tutorial2Room/MovementComment" unique_id=862665896]
 wait_time = 1.2
@@ -521,6 +525,7 @@ size = Vector3(3.4115868, 2.5, 1.5)
 collision_layer = 0
 monitorable = false
 script = ExtResource("14_30mew")
+cancel_prompts = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/Tutorial3Room/Tutorial3Hallway/CancelText" unique_id=728226187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7393975, 0, 0)
@@ -630,21 +635,34 @@ eye_type = 3
 entangle_type = 5
 
 [node name="MegaRoomShell" type="CSGBox3D" parent="MainCSGCombiner3D" unique_id=520585615]
-transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 148.11028, 16.084, 42.75236)
-size = Vector3(213.54376, 35.402, 165)
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 148.11028, -20.277945, 42.75236)
+size = Vector3(213.54376, 108.12589, 165)
 
 [node name="MegaRoomHallway" type="CSGBox3D" parent="MainCSGCombiner3D" unique_id=1051534667]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29.235474, 1.252, 42.734)
 operation = 2
 size = Vector3(27.316862, 2.5, 1.5)
 
+[node name="CancelText" type="Area3D" parent="MainCSGCombiner3D/MegaRoomHallway" unique_id=1817255121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.81657, 0, 7.6293945e-06)
+collision_layer = 0
+monitorable = false
+script = ExtResource("14_30mew")
+cancel_prompts = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/MegaRoomHallway/CancelText" unique_id=945563430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7393975, 0, 0)
+shape = SubResource("BoxShape3D_x7opp")
+debug_color = Color(0.42316735, 0.6022231, 0.109364055, 0.41960785)
+
 [node name="MegaRoom" type="CSGBox3D" parent="MainCSGCombiner3D" unique_id=974546983]
-transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 137.27684, 13.837, 42.75236)
+transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 137.27684, 4.769636, 42.75236)
 operation = 2
 calculate_tangents = false
-size = Vector3(190.3627, 27.67, 160)
+size = Vector3(190.3627, 45.804726, 160)
 
 [node name="ExtraReverb" type="Area3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=32025010]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, 9.067364, 0)
 collision_mask = 0
 monitoring = false
 reverb_bus_enabled = true
@@ -653,12 +671,12 @@ reverb_bus_amount = 1.0
 reverb_bus_uniformity = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/MegaRoom/ExtraReverb" unique_id=2054478882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0299225, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0299225, -25.309196, 0)
 shape = SubResource("BoxShape3D_yhgwi")
 debug_color = Color(0.38525268, 0.20530301, 0.4974879, 0.41960785)
 
 [node name="SeamlessTeleport" type="Area3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=150767582 node_paths=PackedStringArray("other_teleporter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, 9.067364, 40)
 collision_layer = 0
 monitorable = false
 script = ExtResource("21_ustya")
@@ -666,12 +684,12 @@ other_teleporter = NodePath("../SeamlessTeleport2")
 adjustment = -1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/MegaRoom/SeamlessTeleport" unique_id=1960415670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7610016, 1.6595898, -9.536743e-06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7610016, -16.008623, -8.583069e-06)
 shape = SubResource("BoxShape3D_j1cvd")
 debug_color = Color(1, 0.012514982, 0.048038244, 0.41960785)
 
 [node name="SeamlessTeleport2" type="Area3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=214924647 node_paths=PackedStringArray("other_teleporter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, 9.067364, -40)
 collision_layer = 0
 monitorable = false
 script = ExtResource("21_ustya")
@@ -684,7 +702,7 @@ shape = SubResource("BoxShape3D_j1cvd")
 debug_color = Color(1, 0.012514982, 0.048038244, 0.41960785)
 
 [node name="RunReminder" type="Area3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=621584391]
-transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 91.00777, -12.319, 0.00046157837)
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 91.00777, -3.2516365, 0.00046157837)
 collision_layer = 0
 monitorable = false
 script = ExtResource("10_kewxs")
@@ -695,7 +713,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1804514, 0)
 shape = SubResource("BoxShape3D_h8nyl")
 
 [node name="StoneScrapeAudio" type="AudioStreamPlayer3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=1725861827]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -84.27397, -7.1061172, 7.6293945e-06)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -84.27397, -4.6169157, 7.6293945e-06)
 stream = ExtResource("23_vm0im")
 volume_db = 30.0
 unit_size = 1.0
@@ -706,12 +724,17 @@ emission_angle_degrees = 60.0
 emission_angle_filter_attenuation_db = -60.0
 
 [node name="MegaRoomCeiling" type="CSGBox3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=1611845336]
-transform = Transform3D(0.9659258, 0.25881904, 2.978858e-09, -0.25881904, 0.9659258, 2.2626677e-08, 2.978858e-09, -2.2626677e-08, 1, 52.16426, 16.932, -3.8146973e-06)
+transform = Transform3D(0.9659258, 0.25881904, 2.978858e-09, -0.25881904, 0.9659258, 2.2626677e-08, 2.978858e-09, -2.2626677e-08, 1, 52.16426, 25.999363, -3.8146973e-06)
 operation = 2
 size = Vector3(97.581, 29.862, 165)
 
+[node name="MegaRoomFloor" type="CSGBox3D" parent="MainCSGCombiner3D/MegaRoom" unique_id=1273589116]
+transform = Transform3D(0.997432, -0.0716193, 2.2449598e-10, 0.0716193, 0.997432, -6.261156e-09, 2.2449598e-10, 6.261157e-09, 1, -21.074081, -28.085377, 0.00037765503)
+operation = 2
+size = Vector3(237.5148, 29.862, 165)
+
 [node name="MegaRoomExitHallway" type="CSGBox3D" parent="MainCSGCombiner3D" unique_id=1653830332]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 241.94344, 1.252, 42.713593)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 243.29059, -12.417, 42.714)
 operation = 2
 size = Vector3(1.5, 2.5, 21.751986)
 
@@ -728,7 +751,7 @@ reverb_bus_amount = 1.0
 reverb_bus_uniformity = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainCSGCombiner3D/MegaRoomExitHallway/RegularReverb" unique_id=2012904327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.660034, 0, 2.0977173)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.660038, 0, 1.5283356)
 shape = SubResource("BoxShape3D_3tqic")
 
 [node name="LoadLevel1" type="Area3D" parent="MainCSGCombiner3D/MegaRoomExitHallway" unique_id=102256860]
@@ -765,6 +788,7 @@ old_level_root = NodePath("../../../..")
 [connection signal="timeout" from="MainCSGCombiner3D/Tutorial2Room/MovementComment/Delay" to="MainCSGCombiner3D/Tutorial2Room/MovementComment" method="_on_triggered"]
 [connection signal="screen_exited" from="MainCSGCombiner3D/Tutorial2Room/Tutorial2DoorywaySightToggle" to="MainCSGCombiner3D/Tutorial2Room/Tutorial2DoorywaySightToggle" method="_on_screen_exited"]
 [connection signal="screen_exited" from="MainCSGCombiner3D/Tutorial2Room/Tutorial2Dooryway2SightToggle" to="MainCSGCombiner3D/Tutorial2Room/Tutorial2Dooryway2SightToggle" method="_on_screen_exited"]
+[connection signal="visibility_changed" from="MainCSGCombiner3D/Tutorial3Room/RequisiteTutorial3" to="MainCSGCombiner3D/Tutorial3Room/PictureReminder" method="_on_requisite_tutorial_3_visibility_changed"]
 [connection signal="screen_exited" from="MainCSGCombiner3D/Tutorial3Room/Tutorial3DoorywaySightToggleIndependent" to="MainCSGCombiner3D/Tutorial3Room/Tutorial3DoorywaySightToggleIndependent" method="_on_screen_exited"]
 [connection signal="body_entered" from="MainCSGCombiner3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" to="MainCSGCombiner3D/Tutorial3Room/RequisiteTutorial3" method="_on_body_entered"]
 [connection signal="body_entered" from="MainCSGCombiner3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3" to="MainCSGCombiner3D/Tutorial3Room/Tutorial3Doorway/EnableTutorial3/ForceImageDeletion" method="trigger" flags=6 unbinds=1]

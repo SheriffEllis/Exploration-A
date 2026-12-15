@@ -20,6 +20,7 @@ signal camera_raised
 signal camera_lowered
 signal forced_image_deletion
 signal zoomed_in
+signal interacted
 
 #region
 signal intro_cutscene_started
@@ -36,13 +37,16 @@ signal key_collected(key_id: int)
 signal hint_triggered(text: String)
 signal hint_triggered_await_signal(text: String, await_signal: Signal)
 signal hint_triggered_await_input(text: String, action: String)
+signal hint_triggered_await_input_with_prompt(text: String, action: String)
+signal input_prompted(action: String)
+signal prompts_hidden
 signal dialogue_triggered(text: String)
 signal append_text_history(text: String)
-signal hint_queue_finished()
-signal dialogue_queue_finished()
-signal all_text_queues_finished()
-signal hint_queue_cancelled()
-signal dialogue_queue_cancelled()
+signal hint_queue_finished
+signal dialogue_queue_finished
+signal all_text_queues_finished
+signal hint_queue_cancelled
+signal dialogue_queue_cancelled
 #endregion
 
 @warning_ignore_restore("unused_signal")

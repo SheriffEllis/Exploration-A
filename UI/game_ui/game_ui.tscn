@@ -80,6 +80,7 @@ dialogue_label = NodePath("HUD/DialogueLabel")
 [node name="Debug" type="Node" parent="." unique_id=1811304471]
 
 [node name="HUD" type="Control" parent="." unique_id=861649319]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -174,17 +175,18 @@ stream = SubResource("AudioStreamRandomizer_ib26x")
 max_polyphony = 2
 bus = &"Sounds"
 
-[node name="ControlPrompts1" type="Control" parent="HUD" unique_id=400768355 node_paths=PackedStringArray("interact_control", "flashlight_control")]
+[node name="ControlPrompts1" type="Control" parent="HUD" unique_id=400768355 node_paths=PackedStringArray("interact_prompt", "flashlight_prompt")]
 texture_filter = 3
 layout_mode = 1
 anchors_preset = 0
 offset_left = 24.0
-offset_top = 12.0
+offset_top = 32.0
 offset_right = 64.0
-offset_bottom = 52.0
+offset_bottom = 71.99999
+scale = Vector2(1.5, 1.5)
 script = ExtResource("11_5jiyp")
-interact_control = NodePath("InteractIcon")
-flashlight_control = NodePath("FlashlightIcon")
+interact_prompt = NodePath("InteractIcon")
+flashlight_prompt = NodePath("FlashlightIcon")
 
 [node name="InteractIcon" type="TextureRect" parent="HUD/ControlPrompts1" unique_id=227679838]
 visible = false
@@ -223,11 +225,12 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -64.0
-offset_top = 12.0
-offset_right = -24.0
-offset_bottom = 52.0
+offset_left = -84.0
+offset_top = 32.0
+offset_right = -44.0
+offset_bottom = 72.0
 grow_horizontal = 0
+scale = Vector2(1.5, 1.5)
 script = ExtResource("16_g4sdo")
 mouse_prompt = NodePath("MouseIcon")
 capture_prompt = NodePath("CameraIcon")

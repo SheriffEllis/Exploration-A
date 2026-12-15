@@ -10,6 +10,7 @@ var player: PlayerCharacter
 var load_saved_game := false # request save file be loaded/ignored on scene initialisation
 
 const LEVELS := {
+	-2 : "uid://caecgls1hdxdt",
 	-1 : "uid://dnjtcvaxr54dt",
 	1 : "uid://bnsblodj1ihor",
 	2 : "uid://d0jdxlkx5i67m",
