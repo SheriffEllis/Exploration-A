@@ -408,6 +408,7 @@ occluder = SubResource("BoxOccluder3D_17ght")
 
 [node name="Pedestal1" type="MeshInstance3D" parent="Objects" unique_id=601300903 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7001383e-06, 2.4582863, -38.89463)
+visible = false
 layers = 4
 mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
@@ -487,6 +488,7 @@ occluder = SubResource("BoxOccluder3D_4lgt1")
 
 [node name="Pedestal2" type="MeshInstance3D" parent="Objects" unique_id=25502683 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.895, 2.4580002, 0)
+visible = false
 mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
 hide_parent = false
@@ -565,6 +567,7 @@ occluder = SubResource("BoxOccluder3D_ejruh")
 
 [node name="Pedestal3" type="MeshInstance3D" parent="Objects" unique_id=749087679 node_paths=PackedStringArray("collision_shape")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.895, 2.4580002, 0)
+visible = false
 mesh = ExtResource("5_vui13")
 script = ExtResource("9_ejruh")
 hide_parent = false
@@ -630,13 +633,13 @@ cull_mask = 1048567
 [node name="Well" parent="." unique_id=775455221 instance=ExtResource("10_yg8ep")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -41.69085, 0)
 
-[node name="Well" parent="Well" index="0" unique_id=1961867883]
+[node name="Well" parent="Well" index="0" unique_id=1154324505]
 layers = 4
 
-[node name="Flat" parent="Well/Well" index="0" unique_id=1799334309]
+[node name="Flat" parent="Well/Well" index="0" unique_id=1728553449]
 layers = 4
 
-[node name="StaticBody3D" parent="Well/Well/Flat" index="0" unique_id=1298573324]
+[node name="StaticBody3D" parent="Well/Well/Flat" index="0" unique_id=1600486896]
 collision_layer = 4
 collision_mask = 0
 
@@ -651,7 +654,7 @@ upper_fade = 0.0
 lower_fade = 0.0
 cull_mask = 1048567
 
-[node name="Water" parent="Well/Well" index="1" unique_id=1972075024]
+[node name="Water" parent="Well/Well" index="1" unique_id=1167749388]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -0.070646934, 0)
 layers = 4
 
@@ -660,7 +663,7 @@ transform = Transform3D(0.99999964, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0
 layers = 4
 mesh = SubResource("ArrayMesh_hi1an")
 
-[node name="StaticBody3D" parent="Well/Well" index="3" unique_id=605047390]
+[node name="StaticBody3D" parent="Well/Well" index="3" unique_id=2020986908]
 collision_layer = 4
 collision_mask = 0
 

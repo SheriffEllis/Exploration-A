@@ -13,7 +13,8 @@ func _ready() -> void:
 	if not entangled_toggles: return
 	
 	Events.image_captured.disconnect(_on_image_captured)
-	Events.image_captured.connect(_on_image_captured, CONNECT_DEFERRED) # Deferred signal processing required for recessive entanglement logic to function
+	Events.image_captured.connect(_on_image_captured, CONNECT_DEFERRED) # Entangled doors should be processed After dominant doors
+	toggle_door(entangled_toggles[0].is_door_visible(), false) # Match state of first entangled door on list
 	for entangled_toggle : SightToggle in entangled_toggles:
 		entangled_toggle.toggled_door.connect(_on_entangled_door_toggled)
 

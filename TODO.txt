@@ -1,5 +1,6 @@
 - Fix Level 0: Intro
 	X Put up black screen to hide loading save
+	X FIX interact prompt appearing when loading level
 	- Add dog/cat bowl to house interior
 	- Karen's raincoat
 	- Bookshelves should have open sides for books to fall out of
@@ -17,17 +18,14 @@ X Update Controls
 		X RMB to put camera down, deleting image
 		X X to zoom in
 	X Control hints should send a signal that triggers control prompts to synchronise their display
-- Implement keys
-	- Level 0
-	- Level 1
-	- Level 2
-	- Level 3
-	- Level 4
 - Fix level 0-part2: Learning the basics
 	- Unify Tutorial3 parts 1 and 2 scripts into one state machine script with signal inputs
 	- Create a door indent decal that more clearly denotes the absence of a door with a given ID (should always have opposite visibility to associated door)
+	- Make it less easy to get lost in the wide hall
 	X Generic symbol that looks less like a key? numerals? (and repurpose old one for actual keys)
 	X Doors that have been captured by camera should be unshaded when flashlight is off?
+- Fix level 1: ridge.
+	- Clearer indication of having succesfully progressed through the puzzle (getting colder having the opposite effect atm)
 - Fix level 2: branches.
 	X Fix new higher walk speed overcoming the fall trap.
 	- Continuous portal effect?
@@ -52,4 +50,10 @@ X Update Controls
 	- Find an appropriate sound.
 	- Escape sequence.
 	- Ending cutscene.
+- Implement keys
+	- Level 0
+	- Level 1
+	- Level 2
+	- Level 3
+	- Level 4
 - Bake all static level geometry into occluders

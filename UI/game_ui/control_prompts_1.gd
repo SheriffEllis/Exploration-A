@@ -5,7 +5,8 @@ extends ControlPrompts
 
 func _ready() -> void:
 	super()
-	Events.interacted.connect(relax_interact)
+	if not GameGlobals.load_saved_game:
+		Events.interacted.connect(relax_interact)
 
 func _on_input_prompted(action_name: String) -> void:
 	match(action_name):

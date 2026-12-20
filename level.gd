@@ -64,6 +64,7 @@ func _ready() -> void:
 
 func load_game() -> void:
 	if not FileAccess.file_exists("user://house.save"):
+		push_error("No save file found.")
 		return
 	
 	var save_file = FileAccess.open("user://house.save", FileAccess.READ)

@@ -192,7 +192,6 @@ metadata/_custom_type_script = "uid://bhljyfdcv7r0o"
 
 [node name="Tutorial3Doorway2" type="CSGBox3D" parent="Node3D/Tutorial3Room" unique_id=1570831400]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.719793, -3.3264246, -3.4483528)
-visible = false
 layers = 4
 size = Vector3(0.955, 2.055, 0.55856323)
 
